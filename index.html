@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#149a90">
+<title>Mesi Pro | Enterprise ERP System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{
+  --ink:#24272a; --ink-2:#2e3234; --ink-border:#3a3e41;
+  --paper:#f1f3f3; --surface:#ffffff;
+  --accent:#149a90; --accent-dark:#0e7d75; --accent-soft:#d6f1ee;
+  --success:#16a34a; --success-soft:#d4f5df; --success-dark:#0e7a37;
+  --danger:#e0332a; --danger-soft:#fbdad8; --danger-dark:#a3241d;
+  --warning:#e0a52c; --warning-soft:#fbeecd; --warning-dark:#8a6416;
+  --slate:#52575a; --slate-soft:#e7e9ea;
+  --text:#1d2022; --text-muted:#686e72; --border:#e3e6e6;
+  --radius:14px; --radius-sm:10px;
+  --shadow:0 1px 2px rgba(18,20,28,.05), 0 10px 28px -14px rgba(18,20,28,.18);
+}
+*{box-sizing:border-box;}
+body{background:var(--paper); font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--text);}
+h1,h2,h3,h4,h5,h6,.brand-font{font-family:'Space Grotesk','Inter',sans-serif; letter-spacing:-0.01em; color:var(--text);}
+.wordmark{font-family:'Unbounded','Space Grotesk',sans-serif;}
+a{text-decoration:none;}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.d-none{display:none!important;}
+
+/* ---------- Sidebar / Nav ---------- */
+.sidebar-nav{background:var(--ink); color:#c7cbdb; padding:1.25rem 1rem; display:flex; flex-direction:column; width:230px; transition:width .25s ease;}
+.sidebar-nav .brand{font-size:1.02rem; font-weight:700; color:#fff; margin-bottom:1.5rem; display:flex; align-items:center; gap:.6rem; overflow:hidden;}
+.sidebar-nav .brand .brand-mark-img{width:34px;height:34px;object-fit:contain;flex:none;border-radius:6px;background:#fff;padding:3px;}
+.sidebar-nav .brand-text{display:flex;flex-direction:column;white-space:nowrap;}
+.sidebar-nav .brand-text .sub{display:block; font-size:.6rem; font-weight:600; color:#8890a6; letter-spacing:.08em;}
+.sidebar-toggle{background:transparent;border:1px solid var(--ink-border); color:#c7cbdb; border-radius:8px; width:26px;height:26px; display:flex;align-items:center;justify-content:center; cursor:pointer; flex:none; font-size:14px; transition:background .15s ease;}
+.sidebar-toggle:hover{background:var(--ink-2);}
+#mainTabs .nav-link{color:#9aa0b4; border-radius:10px; margin-bottom:3px; cursor:pointer; padding:.6rem .75rem; font-weight:500; font-size:.86rem; display:flex; align-items:center; gap:.65rem; white-space:nowrap; overflow:hidden; transition:background .15s ease,color .15s ease, padding .15s ease;}
+#mainTabs .nav-link svg{flex:none;}
+#mainTabs .nav-link:hover{background:var(--ink-2); color:#fff;}
+#mainTabs .nav-link.active{color:#fff; background:var(--accent);}
+.sidebar-userbox{border-top:1px solid var(--ink-border); margin-top:auto; padding-top:1rem; overflow:hidden;}
+.sidebar-userbox .name{color:#fff; font-weight:600; font-size:.86rem; white-space:nowrap;}
+.sidebar-userbox .role{color:#8890a6; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em;}
+.logout-btn{background:transparent;border:1px solid var(--ink-border); color:#c7cbdb; border-radius:8px; padding:.4rem .6rem; font-size:.76rem; display:flex; align-items:center; gap:.35rem; width:100%; justify-content:center; margin-top:.75rem; cursor:pointer; white-space:nowrap; overflow:hidden;}
+.logout-btn:hover{background:var(--ink-2); color:#fff;}
+
+.sidebar-nav.collapsed{ width:74px; }
+.sidebar-nav.collapsed .brand-text,
+.sidebar-nav.collapsed .nav-label,
+.sidebar-nav.collapsed .sidebar-userbox .name,
+.sidebar-nav.collapsed .sidebar-userbox .role,
+.sidebar-nav.collapsed .logout-btn .lo-label{ display:none; }
+.sidebar-nav.collapsed #mainTabs .nav-link{ justify-content:center; padding:.65rem; }
+.sidebar-nav.collapsed .brand{ justify-content:center; }
+
+@media (max-width:767.98px){
+  .sidebar-nav{position:fixed; top:0; left:0; width:260px!important; max-width:82vw; height:100vh; z-index:1050; transform:translateX(-100%); transition:transform .28s ease; overflow-y:auto;}
+  .sidebar-nav.sidebar-open{transform:translateX(0); box-shadow:0 0 60px rgba(0,0,0,.45);}
+  .sidebar-nav.collapsed .brand-text,.sidebar-nav.collapsed .nav-label,.sidebar-nav.collapsed .sidebar-userbox .name,.sidebar-nav.collapsed .sidebar-userbox .role,.sidebar-nav.collapsed .logout-btn .lo-label{display:block!important;}
+  .sidebar-toggle{display:none!important;}
+}
+@media (min-width:768px){ .sidebar-nav{position:sticky; top:0; min-height:100vh;} }
+.sidebar-backdrop{display:none; position:fixed; inset:0; background:rgba(10,11,16,.5); z-index:1040;}
+.sidebar-backdrop.show{display:block;}
+.mobile-topbar{background:var(--ink); color:#fff; position:sticky; top:0; z-index:1030;}
+.icon-btn{background:transparent; border:1px solid rgba(255,255,255,.15); color:#fff; border-radius:8px; width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;}
+.icon-btn:hover{background:rgba(255,255,255,.08);}
+
+/* ---------- Cards ---------- */
+.card{border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); background:var(--surface); transition:box-shadow .2s ease, transform .2s ease;}
+.stat-card{padding:1.1rem;}
+.stat-card small{color:var(--text-muted); font-weight:700; letter-spacing:.06em; font-size:.66rem; text-transform:uppercase;}
+.stat-card h3{margin-top:.3rem; margin-bottom:0; font-size:1.45rem;}
+.stat-card:hover{transform:translateY(-2px); box-shadow:0 16px 34px -18px rgba(20,24,28,.28);}
+
+/* ---------- Buttons / Colors ---------- */
+.btn{border-radius:10px; font-weight:600; font-size:.86rem; transition:background .15s ease, transform .1s ease, box-shadow .15s ease;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--accent); border-color:var(--accent); color:#fff;}
+.btn-primary:hover,.btn-primary:focus{background:var(--accent-dark); border-color:var(--accent-dark); color:#fff;}
+.btn-outline-primary{color:var(--accent-dark); border-color:var(--accent);}
+.btn-outline-primary:hover{background:var(--accent); border-color:var(--accent); color:#fff;}
+.btn-outline-primary.active{background:var(--accent); border-color:var(--accent); color:#fff;}
+.btn-success{background:var(--success); border-color:var(--success);}
+.btn-success:hover{background:var(--success-dark); border-color:var(--success-dark);}
+.btn-outline-success{color:var(--success-dark); border-color:var(--success);}
+.btn-outline-success:hover{background:var(--success); border-color:var(--success); color:#fff;}
+.btn-outline-danger{color:var(--danger-dark); border-color:var(--danger);}
+.btn-outline-danger:hover{background:var(--danger); border-color:var(--danger); color:#fff;}
+.btn-outline-secondary{color:var(--text-muted); border-color:var(--border);}
+.btn-outline-info{color:var(--slate); border-color:var(--slate);}
+.btn-outline-info:hover{background:var(--slate); border-color:var(--slate); color:#fff;}
+.text-primary{color:var(--accent-dark)!important;}
+.text-success{color:var(--success-dark)!important;}
+.text-danger{color:var(--danger-dark)!important;}
+.text-warning{color:var(--warning-dark)!important;}
+.bg-primary{background:var(--accent)!important;}
+
+/* ---------- Badges ---------- */
+.badge-low{background:var(--danger-soft); color:var(--danger-dark); border:1px solid #f3b3ac; font-weight:600; padding:.4em .6em;}
+.badge-ok{background:var(--success-soft); color:var(--success-dark); border:1px solid #a9e3b7; font-weight:600; padding:.4em .6em;}
+
+/* ---------- Forms ---------- */
+.form-control,.form-select{border-radius:9px; border-color:var(--border);}
+.form-control:focus,.form-select:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
+
+/* ---------- Tables ---------- */
+.table thead th{font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); border-bottom:1px solid var(--border); font-weight:700;}
+.table td{vertical-align:middle; font-size:.87rem;}
+.empty-state{text-align:center; color:var(--text-muted); padding:2.5rem 1rem;}
+
+/* ---------- Job Stepper ---------- */
+.stepper{display:flex; align-items:center; flex-wrap:nowrap; gap:0;}
+.step-dot{width:11px; height:11px; border-radius:50%; border:2px solid var(--border); background:#fff; padding:0; cursor:pointer; flex:none;}
+.step-dot.step-done{background:var(--success); border-color:var(--success);}
+.step-dot.step-current{background:var(--accent); border-color:var(--accent); width:13px; height:13px; box-shadow:0 0 0 3px var(--accent-soft);}
+.step-line{width:7px; height:2px; background:var(--border); flex:none;}
+.step-label{font-size:.68rem; color:var(--text-muted); margin-top:3px; font-weight:600;}
+
+/* ---------- Auth screens ---------- */
+.auth-wrap{min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--ink); padding:1.5rem;}
+.auth-card{background:var(--surface); border-radius:20px; max-width:420px; width:100%; padding:2.25rem 2rem; box-shadow:0 30px 80px -20px rgba(0,0,0,.5); text-align:center;}
+.auth-logo{width:100px; display:block; margin:0 auto .75rem; animation:logoFadeIn .8s ease, logoFloat 3.4s ease-in-out .8s infinite;}
+.auth-wordmark{font-size:1.35rem; font-weight:800; letter-spacing:.01em; margin-bottom:1.25rem;}
+@keyframes logoFadeIn{ from{opacity:0; transform:translateY(-12px) scale(.9);} to{opacity:1; transform:translateY(0) scale(1);} }
+@keyframes logoFloat{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+.auth-card form{text-align:left;}
+.auth-error{background:var(--danger-soft); color:var(--danger-dark); border-radius:8px; padding:.6rem .8rem; font-size:.85rem; margin-bottom:1rem; text-align:left;}
+.link-btn{background:none;border:none;color:var(--accent-dark);font-weight:600;padding:0;font-size:inherit;cursor:pointer;}
+
+/* ---------- Toast ---------- */
+.toast-container .toast{border-radius:10px;}
+
+/* ---------- Countdown ---------- */
+.countdown-row{border-bottom:1px solid var(--border); padding:.5rem 0;}
+.countdown-row:last-child{border-bottom:none;}
+
+/* ---------- Line item rows (jobs materials / proforma items) ---------- */
+.line-item-row{align-items:center;}
+
+/* ---------- Print (dynamic — see #dynamicPrintStyle injected at print time) ---------- */
+.receipt-print, .quote-print{display:none;}
+
+/* ---------- Vibrant polish ---------- */
+.btn-primary{background:linear-gradient(135deg, var(--accent), var(--accent-dark)); border-color:var(--accent-dark);}
+.btn-primary:hover,.btn-primary:focus{background:linear-gradient(135deg, var(--accent-dark), var(--accent)); border-color:var(--accent-dark);}
+.btn-success{background:linear-gradient(135deg, var(--success), var(--success-dark));}
+.sidebar-nav{background:linear-gradient(180deg, var(--ink), #1a1d20);}
+.stat-card{border-left:4px solid var(--border);}
+.stat-card.accent-teal{border-left-color:var(--accent);}
+.stat-card.accent-green{border-left-color:var(--success);}
+.stat-card.accent-red{border-left-color:var(--danger);}
+.tab-pane.show{animation:tabFade .25s ease;}
+@keyframes tabFade{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);} }
+
+/* ---------- Alerts bell ---------- */
+.alert-badge-count{font-size:.6rem; padding:.25em .45em;}
+
+/* ---------- POS product grid ---------- */
+.pos-prod-card{border:1px solid var(--border); border-radius:12px; background:#fff; transition:box-shadow .15s ease, transform .1s ease;}
+.pos-prod-card:hover{box-shadow:var(--shadow); transform:translateY(-2px);}
+
+/* ---------- Jobs Kanban board ---------- */
+.kanban-col{min-width:230px; flex:none;}
+.kanban-card{border:1px solid var(--border); border-radius:10px; background:#fff; box-shadow:var(--shadow);}
+</style>
+</head>
+<body>
+
+<!-- ===================== SETUP SCREEN (first run) ===================== -->
+<div id="setupScreen" class="auth-wrap d-none">
+  <div class="auth-card">
+    <img class="auth-logo auth-logo-slot" alt="Mesi Logo">
+    <div class="wordmark auth-wordmark">MESI <span style="color:var(--accent)">GENERAL TRADING</span></div>
+    <h3 class="mb-1">Set up Mesi Pro</h3>
+    <p class="text-muted mb-4" style="font-size:.9rem;">Create the first Admin account. You can add staff logins later from Settings.</p>
+    <div id="setupError" class="auth-error d-none"></div>
+    <form id="setupForm">
+      <input type="text" id="su-name" class="form-control mb-2" placeholder="Your name" required>
+      <input type="text" id="su-username" class="form-control mb-2" placeholder="Choose a username" required autocomplete="off">
+      <input type="password" id="su-pass" class="form-control mb-2" placeholder="Password (min. 6 characters)" required autocomplete="new-password">
+      <input type="password" id="su-pass2" class="form-control mb-3" placeholder="Confirm password" required autocomplete="new-password">
+      <button type="submit" class="btn btn-primary w-100">Create Admin Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== LOGIN SCREEN ===================== -->
+<div id="loginScreen" class="auth-wrap d-none">
+  <div class="auth-card">
+    <img class="auth-logo auth-logo-slot" alt="Mesi Logo">
+    <div class="wordmark auth-wordmark">MESI <span style="color:var(--accent)">GENERAL TRADING</span></div>
+    <h3 class="mb-1">Welcome back</h3>
+    <p class="text-muted mb-4" style="font-size:.9rem;">Sign in to MESI PRO.</p>
+    <div id="loginError" class="auth-error d-none"></div>
+    <form id="loginForm">
+      <input type="text" id="li-username" class="form-control mb-2" placeholder="Username" required autocomplete="username">
+      <input type="password" id="li-pass" class="form-control mb-3" placeholder="Password" required autocomplete="current-password">
+      <button type="submit" class="btn btn-primary w-100">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== MAIN APP ===================== -->
+<div id="appRoot" class="d-none">
+
+  <div class="mobile-topbar d-flex d-md-none align-items-center justify-content-between px-3 py-2">
+    <button class="icon-btn" onclick="toggleSidebar()" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <span class="wordmark fw-bold" style="font-size:.95rem;">MESI <span style="color:var(--accent)">PRO</span></span>
+    <button class="icon-btn" onclick="logout()" aria-label="Log out" title="Log out">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </button>
+  </div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(true)"></div>
+
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-2 sidebar-nav" id="sidebarNav">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div class="brand">
+            <img class="brand-mark-img brand-logo-slot" alt="Logo">
+            <div class="brand-text"><span class="wordmark">MESI PRO</span><span class="sub">GENERAL TRADING</span></div>
+          </div>
+          <button class="sidebar-toggle" id="sidebarToggleBtn" onclick="toggleSidebarCollapse()" aria-label="Collapse menu" title="Collapse menu">&lsaquo;</button>
+        </div>
+        <ul class="nav flex-column gap-1" id="mainTabs" role="tablist">
+          <li class="nav-item"><a class="nav-link" data-tab="dashboard" data-bs-toggle="tab" href="#dashboard" title="Dashboard">
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="10" y="2" width="6" height="6" rx="1"/><rect x="10" y="10" width="6" height="6" rx="1"/><rect x="2" y="10" width="6" height="6" rx="1"/></svg>
+            <span class="nav-label">Dashboard</span></a></li>
+          <li class="nav-item"><a class="nav-link" data-tab="inventory" data-bs-toggle="tab" href="#inventory" title="Inventory">
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 6l7-4 7 4-7 4-7-4z"/><path d="M2 6v8l7 4 7-4V6"/><path d="M9 10v8"/></svg>
+            <span class="nav-label">Inventory</span></a></li>
+          <li class="nav-item"><a class="nav-link" data-tab="pos" data-bs-toggle="tab" href="#pos" title="Sales POS">
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="1.3"/><circle cx="13" cy="16" r="1.3"/><path d="M1 2h2l2 11h10l2-8H4"/></svg>
+            <span class="nav-label">Sales POS</span></a></li>
+          <li class="nav-item"><a class="nav-link" data-tab="expenses" data-bs-toggle="tab" href="#expenses" title="Expenses">
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="5" width="14" height="10" rx="2"/><path d="M2 8h14"/><circle cx="12.5" cy="11.5" r="1"/></svg>
+            <span class="nav-label">Expenses</span></a></li>
+          <li class="nav-item"><a class="nav-link" data-tab="jobs" data-bs-toggle="tab" href="#jobs" title="Print Jobs">
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 7V2h10v5"/><rect x="2" y="7" width="14" height="7" rx="1"/><rect x="5" y="11" width="8" height="5"/></svg>
+            <span class="nav-label">Print Jobs</span></a></li>
+          <li class="nav-item"><a class="nav-link" data-tab="reports" data-bs-toggle="tab" href="#reports" title="Analytics & Reports">
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 16V9"/><path d="M8 16V4"/><path d="M14 16v-7"/></svg>
+            <span class="nav-label">Analytics &amp; Reports</span></a></li>
+          <li class="nav-item"><a class="nav-link" data-tab="proforma" data-bs-toggle="tab" href="#proforma" title="Proforma">
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 2h6l4 4v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M10 2v4h4"/><path d="M6 10h6M6 13h6"/></svg>
+            <span class="nav-label">Proforma</span></a></li>
+          <li class="nav-item"><a class="nav-link" data-tab="settings" data-bs-toggle="tab" href="#settings" title="Settings, Team &amp; Backup">
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.5 3.5l1.4 1.4M13.1 13.1l1.4 1.4M3.5 14.5l1.4-1.4M13.1 4.9l1.4-1.4"/></svg>
+            <span class="nav-label">Settings, Team &amp; Backup</span></a></li>
+        </ul>
+        <div class="sidebar-userbox">
+          <button class="logout-btn mb-2" data-admin-only onclick="openAlertsModal()" style="position:relative;">
+            <svg width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2a4 4 0 0 0-4 4v2.5L3.5 12h11L13 8.5V6a4 4 0 0 0-4-4z"/><path d="M7 14a2 2 0 0 0 4 0"/></svg>
+            <span class="lo-label">Alerts</span>
+            <span id="alertBadge" class="badge bg-danger alert-badge-count rounded-pill d-none" style="position:absolute; top:-4px; right:6px;">0</span>
+          </button>
+          <div class="name" id="userBadgeName">-</div>
+          <div class="role" id="userBadgeRole">-</div>
+          <button class="logout-btn" onclick="logout()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="lo-label">Log out</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="col main-content p-4">
+        <div class="tab-content">
+
+          <!-- DASHBOARD -->
+          <div class="tab-pane fade" id="dashboard">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h4 class="mb-0">Today's Overview</h4>
+              <span class="text-muted small" id="currentDate"></span>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-6 col-md-3"><div class="card stat-card"><small>Sales Today</small><h3 id="stat-today-count">0</h3></div></div>
+              <div class="col-6 col-md-3"><div class="card stat-card"><small>Items Sold Today</small><h3 id="stat-today-items">0</h3></div></div>
+              <div class="col-6 col-md-3"><div class="card stat-card"><small>Active Jobs</small><h3 id="stat-active-jobs">0</h3></div></div>
+              <div class="col-6 col-md-3"><div class="card stat-card accent-teal"><small>Revenue Today</small><h3 id="stat-today-revenue">$0</h3></div></div>
+            </div>
+            <div class="row g-3 mb-3" data-admin-only>
+              <div class="col-md-4"><div class="card stat-card accent-teal"><small>Total Revenue</small><h3 id="stat-revenue">$0</h3></div></div>
+              <div class="col-md-4"><div class="card stat-card accent-green"><small>Net Profit</small><h3 id="stat-profit">$0</h3></div></div>
+              <div class="col-md-4"><div class="card stat-card accent-red"><small>Total Expenses</small><h3 id="stat-expenses" class="text-danger">$0</h3></div></div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-8" data-admin-only>
+                <div class="card p-3" style="height:320px;">
+                  <h6 class="mb-3">Financial Performance <span class="text-muted small">(sales + delivered jobs)</span></h6>
+                  <div style="height:260px;"><canvas id="salesChart"></canvas></div>
+                </div>
+              </div>
+              <div class="col-md-4" id="reorderCol">
+                <div class="card p-3">
+                  <h6 class="mb-3">Reorder Alerts</h6>
+                  <div id="reorderList"></div>
+                </div>
+              </div>
+            </div>
+            <div class="row g-3" data-admin-only>
+              <div class="col-md-4">
+                <div class="card p-3">
+                  <h6 class="mb-3">Ongoing Proforma</h6>
+                  <div id="dashOngoingProforma"></div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card p-3">
+                  <h6 class="mb-3">Upcoming Expenses</h6>
+                  <div id="dashUpcomingExpenses"></div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="card p-3">
+                  <h6 class="mb-3">Outstanding Balances</h6>
+                  <div id="dashOutstandingBalances"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INVENTORY -->
+          <div class="tab-pane fade" id="inventory">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h4 class="mb-0">Inventory</h4>
+              <button class="btn btn-primary" data-admin-only onclick="openProdModal()">+ New Product</button>
+            </div>
+            <input type="text" id="invSearch" class="form-control mb-3" placeholder="Search products..." onkeyup="renderInventory()">
+            <div class="card p-3">
+              <div class="table-responsive">
+              <table class="table align-middle">
+                <thead><tr><th>Name</th><th>Category</th><th id="invCostHeader">Cost</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+                <tbody id="inventoryBody"></tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- POS (Sales History merged in) -->
+          <div class="tab-pane fade" id="pos">
+            <h4 class="mb-3">Sales POS</h4>
+            <div class="row g-3 mb-3">
+              <div class="col-md-7">
+                <div class="card p-3 mb-3">
+                  <div class="d-flex gap-2 mb-2 flex-wrap" id="posCategoryFilters"></div>
+                  <div class="row g-2" id="posProductGrid" style="max-height:280px;overflow-y:auto;"></div>
+                </div>
+                <div class="card p-3 mb-3">
+                  <div class="row g-2">
+                    <div class="col-8"><input type="text" id="posProdSearch" class="form-control" list="posProdSuggestions" placeholder="Search product to add..." onkeydown="if(event.key==='Enter'){event.preventDefault();addToCartBySearch();}"></div>
+                    <div class="col-2"><input type="number" id="posQty" class="form-control" value="1" min="1"></div>
+                    <div class="col-2"><button class="btn btn-primary w-100" onclick="addToCartBySearch()">Add</button></div>
+                  </div>
+                  <datalist id="posProdSuggestions"></datalist>
+                </div>
+                <div class="card p-3">
+                  <div class="table-responsive">
+                  <table class="table">
+                    <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Subtotal</th><th></th></tr></thead>
+                    <tbody id="cartBody"></tbody>
+                  </table>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-5">
+                <div class="card p-3">
+                  <h6 class="mb-3">Checkout Summary</h6>
+                  <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+                  <label class="form-label small text-muted">Discount ($)</label>
+                  <input type="number" id="cartDiscount" class="form-control mb-1" value="0" min="0" step="0.01" onchange="calculateTotal()" onkeyup="calculateTotal()">
+                  <div id="discountWarning" class="small text-danger d-none mb-2">Discount can't exceed the subtotal.</div>
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="cartVat" onchange="calculateTotal()">
+                    <label class="form-check-label small" for="cartVat">Apply VAT (15%)</label>
+                  </div>
+                  <div class="d-flex justify-content-between mb-3"><span>VAT</span><strong id="cartVatAmt">$0.00</strong></div>
+                  <hr>
+                  <div class="d-flex justify-content-between mb-3"><h5>Total</h5><h5 id="cartTotal">$0.00</h5></div>
+                  <div class="row g-2 mb-2">
+                    <div class="col-7"><input type="text" id="posCustomer" class="form-control" list="customerSuggestions" placeholder="Customer name"></div>
+                    <div class="col-5"><input type="text" id="posCustomerPhone" class="form-control" placeholder="Phone"></div>
+                  </div>
+                  <select id="posPayment" class="form-select mb-3">
+                    <option value="Cash">Cash</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Mobile Money">Mobile Money</option>
+                  </select>
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="posPrintReceipt" checked>
+                    <label class="form-check-label small" for="posPrintReceipt">Print receipt after sale</label>
+                  </div>
+                  <button class="btn btn-primary w-100 mb-2" onclick="processSale()">Complete Sale</button>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary flex-fill" onclick="holdSale()">Hold Sale</button>
+                    <button class="btn btn-outline-danger flex-fill" onclick="clearCart()">Cancel Sale</button>
+                  </div>
+                  <div id="heldSalesList" class="mt-2"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card p-3">
+              <h6 class="mb-3">Recent Sales <span class="badge bg-secondary">Locked</span></h6>
+              <div class="table-responsive">
+              <table class="table">
+                <thead><tr><th>Receipt ID</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Gross Profit</th><th>Cashier</th></tr></thead>
+                <tbody id="salesHistoryBody"></tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXPENSES -->
+          <div class="tab-pane fade" id="expenses">
+            <h4 class="mb-3">Expenses</h4>
+            <div class="card p-3 mb-3">
+              <h6 class="mb-2">Upcoming Due Dates</h6>
+              <div id="upcomingExpensesList"></div>
+            </div>
+            <div class="card p-3 mb-3">
+              <form id="expenseForm">
+                <input type="hidden" id="exp-id">
+                <div class="row g-2 mb-2">
+                  <div class="col-md-4"><input type="text" id="exp-desc" class="form-control" placeholder="Description" required></div>
+                  <div class="col-md-3"><input type="text" id="exp-cat" class="form-control" placeholder="Category" required></div>
+                  <div class="col-md-2"><input type="number" id="exp-amt" class="form-control" placeholder="Amount" step="0.01" min="0.01" required></div>
+                  <div class="col-md-3"><input type="date" id="exp-date" class="form-control" required></div>
+                </div>
+                <div class="row g-2 align-items-end">
+                  <div class="col-md-3"><label class="form-label small text-muted mb-1">Due date (optional)</label><input type="date" id="exp-due" class="form-control"></div>
+                  <div class="col-md-3"><label class="form-label small text-muted mb-1">Repeats</label>
+                    <select id="exp-recur" class="form-select"><option value="none">No repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+                  </div>
+                  <div class="col-md-3"><button type="submit" id="expenseSubmitBtn" class="btn btn-primary w-100">Log Expense</button></div>
+                  <div class="col-md-3"><button type="button" id="expenseCancelEdit" class="link-btn d-none" onclick="cancelExpenseEdit()">Cancel edit</button></div>
+                </div>
+              </form>
+            </div>
+            <div class="card p-3">
+              <div class="table-responsive">
+              <table class="table">
+                <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th>Logged By</th><th>Actions</th></tr></thead>
+                <tbody id="expensesBody"></tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- JOBS -->
+          <div class="tab-pane fade" id="jobs">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+              <h4 class="mb-0">Print Jobs</h4>
+              <div class="d-flex gap-2">
+                <div class="btn-group btn-group-sm">
+                  <button class="btn btn-outline-primary active" id="jobsViewTableBtn" onclick="setJobsView('table')">Table</button>
+                  <button class="btn btn-outline-primary" id="jobsViewBoardBtn" onclick="setJobsView('board')">Board</button>
+                </div>
+                <button class="btn btn-primary" onclick="openJobModal()">+ Create New Job</button>
+              </div>
+            </div>
+            <p class="text-muted small">Once a job is marked <strong>Delivered</strong>, its details lock and the full price is booked to revenue.</p>
+            <div class="card p-3" id="jobsTableWrap">
+              <div class="table-responsive">
+              <table class="table align-middle">
+                <thead><tr><th>Job</th><th>Product</th><th>Payment</th><th>Due Date</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="jobsBody"></tbody>
+              </table>
+              </div>
+            </div>
+            <div id="jobsBoardWrap" class="d-none" style="overflow-x:auto;">
+              <div class="d-flex gap-3" id="jobsBoardColumns" style="min-width:1200px;"></div>
+            </div>
+          </div>
+
+
+          <!-- REPORTS -->
+          <div class="tab-pane fade" id="reports">
+            <h4 class="mb-3">Analytics &amp; Reports</h4>
+            <div class="card p-3 mb-3">
+              <label class="form-label small text-muted mb-1">Timeframe</label>
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+                <div class="btn-group" role="group">
+                  <button class="btn btn-outline-primary btn-sm rep-tf-btn active" data-tf="all" onclick="setReportTimeframe('all')">All Time</button>
+                  <button class="btn btn-outline-primary btn-sm rep-tf-btn" data-tf="daily" onclick="setReportTimeframe('daily')">Today</button>
+                  <button class="btn btn-outline-primary btn-sm rep-tf-btn" data-tf="weekly" onclick="setReportTimeframe('weekly')">This Week</button>
+                  <button class="btn btn-outline-primary btn-sm rep-tf-btn" data-tf="monthly" onclick="setReportTimeframe('monthly')">This Month</button>
+                  <button class="btn btn-outline-primary btn-sm rep-tf-btn" data-tf="custom" onclick="setReportTimeframe('custom')">Custom</button>
+                </div>
+                <div id="rep-custom-range" class="d-none gap-2 align-items-center d-flex">
+                  <input type="date" id="rep-from" class="form-control form-control-sm" onchange="renderReports()">
+                  <span class="text-muted small">to</span>
+                  <input type="date" id="rep-to" class="form-control form-control-sm" onchange="renderReports()">
+                </div>
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-6 col-md-3"><div class="card stat-card"><small>Revenue</small><h3 id="rep-revenue">$0</h3></div></div>
+              <div class="col-6 col-md-3"><div class="card stat-card"><small>Gross Margin</small><h3 id="rep-margin">0%</h3></div></div>
+              <div class="col-6 col-md-3"><div class="card stat-card"><small>Net Profit</small><h3 id="rep-net">$0</h3></div></div>
+              <div class="col-6 col-md-3"><div class="card stat-card"><small>Total Expenses</small><h3 id="rep-expenses-total" class="text-danger">$0</h3></div></div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-6 col-md-3"><div class="card stat-card"><small>Items Sold</small><h3 id="rep-items">0</h3></div></div>
+              <div class="col-6 col-md-3"><div class="card stat-card"><small>Jobs Delivered</small><h3 id="rep-jobs-delivered">0</h3></div></div>
+              <div class="col-6 col-md-3"><div class="card stat-card"><small>Pending Job Balance</small><h3 id="rep-pending-bal">$0</h3><span class="text-muted small" id="rep-pending-val"></span></div></div>
+              <div class="col-6 col-md-3"><div class="card stat-card"><small>Net Income (Period)</small><h3 id="rep-net-income">$0</h3></div></div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <div class="card p-3"><h6 class="mb-3">Top Selling Products</h6><div class="table-responsive"><table class="table"><thead><tr><th>Product</th><th>Qty Sold</th></tr></thead><tbody id="rep-top-items"></tbody></table></div></div>
+              </div>
+              <div class="col-md-4">
+                <div class="card p-3"><h6 class="mb-3">Expense Breakdown</h6><div class="table-responsive"><table class="table"><thead><tr><th>Category</th><th>Total</th></tr></thead><tbody id="rep-exp-breakdown"></tbody></table></div></div>
+              </div>
+              <div class="col-md-4">
+                <div class="card p-3"><h6 class="mb-3">Low Stock Report</h6><div class="table-responsive"><table class="table"><thead><tr><th>Item</th><th>Stock</th></tr></thead><tbody id="rep-low-stock"></tbody></table></div></div>
+              </div>
+            </div>
+            <div class="card p-3 mb-3">
+              <h6 class="mb-3">Proforma Performance <span class="text-muted small">(tracked separately from sales &amp; job revenue)</span></h6>
+              <div class="row g-3">
+                <div class="col-6 col-md-3"><div class="card stat-card"><small>Gross Sales</small><h3 id="rep-pf-gross">$0</h3></div></div>
+                <div class="col-6 col-md-3"><div class="card stat-card"><small>Total Expense</small><h3 id="rep-pf-expense" class="text-danger">$0</h3></div></div>
+                <div class="col-6 col-md-3"><div class="card stat-card"><small>Net Profit</small><h3 id="rep-pf-profit">$0</h3></div></div>
+                <div class="col-6 col-md-3"><div class="card stat-card"><small>Profit Margin</small><h3 id="rep-pf-margin">0%</h3></div></div>
+              </div>
+            </div>
+            <div class="card p-3 mb-3">
+              <h6 class="mb-2">Analyze a Specific Job</h6>
+              <select id="rep-job-select" class="form-select mb-2" onchange="showJobAnalysis()"></select>
+              <div id="rep-job-detail"></div>
+            </div>
+            <div class="card p-3 mb-3">
+              <h6 class="mb-2">Customer Lookup</h6>
+              <input type="text" id="rep-customer-select" class="form-control mb-2" list="customerSuggestions" placeholder="Search a customer..." oninput="showCustomerProfile()">
+              <div id="rep-customer-detail"></div>
+            </div>
+            <div class="card p-3">
+              <h6 class="mb-3">Export Data</h6>
+              <button class="btn btn-outline-primary me-2 mb-2" onclick="exportCSV('sales')">Sales CSV</button>
+              <button class="btn btn-outline-primary me-2 mb-2" onclick="exportCSV('expenses')">Expenses CSV</button>
+              <button class="btn btn-outline-primary me-2 mb-2" onclick="exportCSV('inventory')">Inventory CSV</button>
+              <button class="btn btn-outline-primary me-2 mb-2" onclick="exportCSV('jobs')">Jobs CSV</button>
+              <button class="btn btn-outline-primary mb-2" onclick="exportCSV('printing')">Printing Sales CSV</button>
+            </div>
+          </div>
+
+          <!-- PROFORMA (admin only) -->
+          <div class="tab-pane fade" id="proforma">
+            <div class="d-flex justify-content-between mb-3 align-items-center">
+              <div>
+                <h4 class="mb-0">Proforma &amp; Client Records</h4>
+                <p class="text-muted small mb-0">Itemized quotations for Printing Services or Material Supply, with documents and one-click conversion.</p>
+              </div>
+              <button class="btn btn-primary" onclick="openProformaModal()">+ New Proforma</button>
+            </div>
+            <div class="card p-3 mb-3">
+              <h6 class="mb-2">By Company</h6>
+              <div id="proformaCompanySummary" class="row g-2"></div>
+            </div>
+            <div class="card p-3">
+              <div class="table-responsive">
+              <table class="table align-middle">
+                <thead><tr><th>Company</th><th>Type</th><th>Amount / Profit</th><th>Status</th><th>Due Date</th><th>Docs</th><th>Actions</th></tr></thead>
+                <tbody id="proformaBody"></tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SETTINGS (Team Access merged in) -->
+          <div class="tab-pane fade" id="settings">
+            <h4 class="mb-3">Settings, Team &amp; Backup</h4>
+
+            <div class="card p-3 mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="mb-0">Team Access</h6>
+                <button class="btn btn-primary btn-sm" onclick="openUserModal()">+ Add Team Member</button>
+              </div>
+              <div class="table-responsive">
+              <table class="table align-middle">
+                <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Actions</th></tr></thead>
+                <tbody id="usersBody"></tbody>
+              </table>
+              </div>
+            </div>
+
+            <div class="card p-3 mb-3">
+              <h6 class="mb-2">Staff Visibility</h6>
+              <p class="text-muted small">Choose which panels Staff accounts can see. Admins always see everything.</p>
+              <div id="staffPermChecklist" class="row g-2 mb-3"></div>
+              <button class="btn btn-outline-primary btn-sm" onclick="saveStaffPermissions()">Save Permissions</button>
+            </div>
+
+            <div class="card p-3 mb-3">
+              <h6 class="mb-2">Activity Log <span class="text-muted small">(most recent 40 actions)</span></h6>
+              <div id="activityLogList" style="max-height:260px;overflow-y:auto;"></div>
+            </div>
+
+            <div class="card p-3 mb-3">
+              <h6>Full Backup</h6>
+              <p class="text-muted small">Includes inventory, sales, jobs, expenses, proforma records, customers and team accounts. Keep a copy somewhere safe &mdash; this file is the only way to recover data (or a locked-out Admin) if browser storage is ever cleared. Uploaded documents live separately in this browser's storage and aren't included here.</p>
+              <button class="btn btn-outline-primary me-2" onclick="exportBackupJSON()">Export Full Backup</button>
+            </div>
+            <div class="card p-3 mb-3">
+              <h6>Restore Backup</h6>
+              <input type="file" id="importFile" class="form-control mb-2" accept=".json">
+              <button class="btn btn-outline-primary" onclick="importBackupJSON()">Restore from File</button>
+            </div>
+            <div class="card p-3">
+              <h6 class="text-danger">Danger Zone</h6>
+              <p class="text-muted small">Permanently wipes every record and team account on this device.</p>
+              <button class="btn btn-outline-danger" onclick="clearData()">Wipe All Data</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<datalist id="customerSuggestions"></datalist>
+
+<!-- ===================== MODALS ===================== -->
+
+<div class="modal fade" id="prodModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 id="prodModalLabel">New Product</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <form id="prodForm">
+      <div class="modal-body">
+        <input type="hidden" id="p-id">
+        <input type="text" id="n-name" class="form-control mb-2" placeholder="Product Name" required>
+        <input type="text" id="n-cat" class="form-control mb-2" placeholder="Category" required>
+        <div class="row g-2 mb-2">
+          <div class="col"><input type="number" id="n-cost" class="form-control" placeholder="Cost" step="0.01" min="0" required></div>
+          <div class="col"><input type="number" id="n-sale" class="form-control" placeholder="Price" step="0.01" min="0" required></div>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col"><input type="number" id="n-stock" class="form-control" placeholder="Stock" min="0" required></div>
+          <div class="col"><input type="text" id="n-unit" class="form-control" list="unitSuggestions" placeholder="Unit (pcs, meter...)"></div>
+        </div>
+        <datalist id="unitSuggestions"><option value="pcs"><option value="meter"><option value="roll"><option value="sheet"><option value="box"><option value="kg"><option value="liter"></datalist>
+        <input type="number" id="n-min" class="form-control mb-2" placeholder="Safety Point (low stock alert)" min="0" required>
+        <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="prodHistoryBtn" onclick="openStockHistory(document.getElementById('p-id').value)">View Stock History</button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="prodDeleteBtn" class="btn btn-outline-danger d-none me-auto" onclick="deleteProduct(document.getElementById('p-id').value)">Delete</button>
+        <button type="submit" class="btn btn-primary">Save Product</button>
+      </div>
+    </form>
+  </div></div>
+</div>
+
+<div class="modal fade" id="stockHistoryModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 id="stockHistoryLabel">Stock History</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><div id="stockHistoryList"></div></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="restockModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h5>Restock <span id="restockProdName"></span></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <form id="restockForm">
+      <div class="modal-body">
+        <input type="hidden" id="restock-id">
+        <label class="form-label small text-muted">Current stock: <strong id="restockCurrentStock"></strong></label>
+        <input type="number" id="restock-qty" class="form-control" placeholder="Quantity to add" min="1" required>
+      </div>
+      <div class="modal-footer"><button type="submit" class="btn btn-primary">Add Stock</button></div>
+    </form>
+  </div></div>
+</div>
+
+<div class="modal fade" id="jobModal" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 id="jobModalLabel">Create Print Job</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <form id="jobForm">
+      <div class="modal-body">
+        <input type="hidden" id="j-id">
+        <div class="row g-2 mb-2">
+          <div class="col-8"><input type="text" id="j-cust" class="form-control" list="customerSuggestions" placeholder="Customer Name" required></div>
+          <div class="col-4"><input type="text" id="j-phone" class="form-control" placeholder="Phone"></div>
+        </div>
+        <input type="text" id="j-prod" class="form-control mb-2" placeholder="Product / Description (e.g. Banner 3x6ft)" required>
+
+        <label class="form-label small text-muted mb-1">Materials</label>
+        <div id="jobMaterialsList" class="mb-2"></div>
+        <button type="button" class="btn btn-sm btn-outline-primary mb-3" onclick="addLineItemRow('jobMaterialsList','matSuggestions')">+ Add Material</button>
+        <datalist id="matSuggestions"></datalist>
+
+        <div class="row g-2 mb-2">
+          <div class="col"><label class="form-label small text-muted mb-1">Due Date</label><input type="date" id="j-due" class="form-control" required></div>
+          <div class="col"><label class="form-label small text-muted mb-1">Priority</label>
+            <select id="j-priority" class="form-select">
+              <option value="Low">Low</option>
+              <option value="Normal" selected>Normal</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col"><input type="number" id="j-price" class="form-control" placeholder="Total Price" step="0.01" min="0" required></div>
+          <div class="col"><input type="number" id="j-paid" class="form-control" placeholder="Amount Paid (deposit)" step="0.01" min="0" required></div>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col">
+            <select id="j-payment" class="form-select">
+              <option value="Cash">Cash</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Mobile Money">Mobile Money</option>
+            </select>
+          </div>
+          <div class="col">
+            <select id="j-status" class="form-select"></select>
+          </div>
+        </div>
+        <select id="j-assigned" class="form-select mb-2"><option value="">-- Assign to staff (optional) --</option></select>
+        <textarea id="j-notes" class="form-control" placeholder="Internal notes (not printed on receipt)" rows="2"></textarea>
+        <p class="text-muted small mt-2 mb-0">Save the job first, then use the "Docs" button on the job row to attach design files or references.</p>
+      </div>
+      <div class="modal-footer"><button type="submit" class="btn btn-primary">Save Job</button></div>
+    </form>
+  </div></div>
+</div>
+
+<div class="modal fade" id="userModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 id="userModalLabel">Add Team Member</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <form id="userForm">
+      <div class="modal-body">
+        <input type="hidden" id="u-id">
+        <input type="text" id="u-name" class="form-control mb-2" placeholder="Full Name" required>
+        <input type="text" id="u-username" class="form-control mb-2" placeholder="Username" required autocomplete="off">
+        <select id="u-role" class="form-select mb-2" required>
+          <option value="staff">Staff</option>
+          <option value="admin">Admin</option>
+        </select>
+        <input type="password" id="u-pass" class="form-control mb-1" placeholder="Password" autocomplete="new-password">
+        <p id="u-pass-hint" class="text-muted small d-none mb-0">Leave blank to keep the current password.</p>
+      </div>
+      <div class="modal-footer"><button type="submit" class="btn btn-primary">Save Team Member</button></div>
+    </form>
+  </div></div>
+</div>
+
+<div class="modal fade" id="proformaModal" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 id="proformaModalLabel">New Proforma</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <form id="proformaForm">
+      <div class="modal-body">
+        <input type="hidden" id="pf-id">
+        <div class="row g-2 mb-2">
+          <div class="col-md-4">
+            <select id="pf-type" class="form-select">
+              <option value="Printing Service">Printing Service</option>
+              <option value="Material Supply">Material Supply</option>
+            </select>
+          </div>
+          <div class="col-md-5"><input type="text" id="pf-company" class="form-control" list="customerSuggestions" placeholder="Company / Client Name" required></div>
+          <div class="col-md-3"><input type="text" id="pf-phone" class="form-control" placeholder="Phone"></div>
+        </div>
+        <select id="pf-job" class="form-select mb-2"><option value="">-- Not linked to a job --</option></select>
+        <input type="text" id="pf-desc" class="form-control mb-2" placeholder="Short description / title" required>
+
+        <label class="form-label small text-muted mb-1">Items</label>
+        <div id="proformaItemsList" class="mb-2"></div>
+        <button type="button" class="btn btn-sm btn-outline-primary mb-3" onclick="addProformaItemRow()">+ Add Item</button>
+
+        <div class="row g-2 mb-2">
+          <div class="col"><input type="number" id="pf-discount" class="form-control" placeholder="Discount ($)" step="0.01" min="0" value="0"></div>
+          <div class="col"><input type="number" id="pf-vat" class="form-control" placeholder="VAT ($)" step="0.01" min="0" value="0"></div>
+          <div class="col"><input type="number" id="pf-cost" class="form-control" placeholder="Cost / Expense" step="0.01" min="0" value="0"></div>
+        </div>
+        <div class="d-flex justify-content-end mb-3"><strong>Total: <span id="pf-total-preview">$0.00</span></strong></div>
+        <div class="row g-2 mb-2">
+          <div class="col"><label class="form-label small text-muted mb-1">Date</label><input type="date" id="pf-date" class="form-control" required></div>
+          <div class="col"><label class="form-label small text-muted mb-1">Valid Until</label><input type="date" id="pf-validity" class="form-control"></div>
+          <div class="col"><label class="form-label small text-muted mb-1">Due date</label><input type="date" id="pf-due" class="form-control"></div>
+        </div>
+        <select id="pf-status" class="form-select mb-2">
+          <option value="Ongoing">Ongoing</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <textarea id="pf-notes" class="form-control" placeholder="Remarks / Terms" rows="2"></textarea>
+      </div>
+      <div class="modal-footer"><button type="submit" class="btn btn-primary">Save Proforma</button></div>
+    </form>
+  </div></div>
+</div>
+
+<div class="modal fade" id="docsModal" tabindex="-1">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 id="docsModalLabel">Documents</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" id="docs-owner-id">
+      <input type="hidden" id="docs-owner-type">
+      <div class="input-group mb-2">
+        <select id="docs-category" class="form-select" style="max-width:170px;">
+          <option value="Design">Design</option>
+          <option value="Contract">Contract</option>
+          <option value="Payment Proof">Payment Proof</option>
+          <option value="ID / Legal">ID / Legal</option>
+          <option value="Other">Other</option>
+        </select>
+        <input type="file" id="docs-file" class="form-control">
+        <button class="btn btn-primary" type="button" onclick="uploadDoc()">Upload</button>
+      </div>
+      <p class="text-muted small">Files are stored locally in this browser, not uploaded anywhere else. Max 8MB per file.</p>
+      <div id="docsList"></div>
+    </div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="confirmModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-body p-4">
+      <p id="confirmMessage" class="mb-4"></p>
+      <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="alertsModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5>Alerts</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><div id="alertsList"></div></div>
+  </div></div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" style="z-index:1080;"></div>
+<div id="receiptContainer" class="receipt-print"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* =========================================================
+   BRANDING
+   ========================================================= */
+const LOGO_DATA_URI = 'data:image/png;base64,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';
+document.querySelectorAll('.auth-logo-slot, .brand-logo-slot').forEach(img=>{ img.src = LOGO_DATA_URI; });
+(function(){ const fav = document.createElement('link'); fav.rel = 'icon'; fav.href = LOGO_DATA_URI; document.head.appendChild(fav); })();
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const LS_KEYS = { inv:'mesi_v5_inv', sales:'mesi_v5_sales', jobs:'mesi_v5_jobs', exp:'mesi_v5_exp', users:'mesi_v5_users', proforma:'mesi_v5_proforma', settings:'mesi_v5_settings', customers:'mesi_v5_customers', log:'mesi_v5_activitylog' };
+const JOB_PIPELINE = ['Pending','Designing','Waiting Approval','Printing','Laminating','Finishing','Ready','Delivered'];
+const ALL_STATUSES = [...JOB_PIPELINE, 'Cancelled'];
+const ADMIN_TABS = ['dashboard','inventory','pos','expenses','jobs','reports','proforma','settings'];
+const DEFAULT_STAFF_TABS = ['dashboard','inventory','pos','jobs'];
+const TOGGLEABLE_TABS = [
+  {key:'dashboard', label:'Dashboard'},
+  {key:'inventory', label:'Inventory'},
+  {key:'pos', label:'Sales POS'},
+  {key:'expenses', label:'Expenses'},
+  {key:'jobs', label:'Print Jobs'},
+  {key:'reports', label:'Analytics & Reports'},
+  {key:'proforma', label:'Proforma'}
+];
+
+let db = {
+  inventory: JSON.parse(localStorage.getItem(LS_KEYS.inv)) || [],
+  sales: JSON.parse(localStorage.getItem(LS_KEYS.sales)) || [],
+  jobs: JSON.parse(localStorage.getItem(LS_KEYS.jobs)) || [],
+  expenses: JSON.parse(localStorage.getItem(LS_KEYS.exp)) || [],
+  users: JSON.parse(localStorage.getItem(LS_KEYS.users)) || [],
+  proformas: JSON.parse(localStorage.getItem(LS_KEYS.proforma)) || [],
+  settings: JSON.parse(localStorage.getItem(LS_KEYS.settings)) || { staffTabs: DEFAULT_STAFF_TABS.slice() },
+  customers: JSON.parse(localStorage.getItem(LS_KEYS.customers)) || [],
+  activityLog: JSON.parse(localStorage.getItem(LS_KEYS.log)) || []
+};
+let cart = [];
+let heldSales = [];
+let salesChart = null;
+let currentUser = null;
+let reportTimeframe = 'all';
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function genId(){ return 'id_' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function genSalt(){ return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+
+async function hashPassword(password, salt){
+  const input = salt + ':' + password;
+  if (window.crypto && window.crypto.subtle){
+    try{
+      const enc = new TextEncoder().encode(input);
+      const buf = await window.crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    } catch(err){ /* fall through */ }
+  }
+  let h = 0;
+  for (let i=0;i<input.length;i++){ h = (Math.imul(31,h) + input.charCodeAt(i))|0; }
+  return 'fh_' + Math.abs(h).toString(16) + '_' + input.length;
+}
+
+function persist(){
+  localStorage.setItem(LS_KEYS.inv, JSON.stringify(db.inventory));
+  localStorage.setItem(LS_KEYS.sales, JSON.stringify(db.sales));
+  localStorage.setItem(LS_KEYS.jobs, JSON.stringify(db.jobs));
+  localStorage.setItem(LS_KEYS.exp, JSON.stringify(db.expenses));
+  localStorage.setItem(LS_KEYS.users, JSON.stringify(db.users));
+  localStorage.setItem(LS_KEYS.proforma, JSON.stringify(db.proformas));
+  localStorage.setItem(LS_KEYS.settings, JSON.stringify(db.settings));
+  localStorage.setItem(LS_KEYS.customers, JSON.stringify(db.customers));
+  localStorage.setItem(LS_KEYS.log, JSON.stringify(db.activityLog));
+}
+function saveData(){ persist(); updateApp(); }
+
+function logActivity(action){
+  db.activityLog.unshift({ date:new Date().toISOString(), user: currentUser?currentUser.name:'System', action });
+  if (db.activityLog.length>200) db.activityLog = db.activityLog.slice(0,200);
+}
+
+function migrateLegacyIds(){
+  let changed = false;
+  db.inventory.forEach(p=>{
+    if(!p.id){ p.id = genId(); changed = true; }
+    if(p.unit===undefined){ p.unit='pcs'; changed=true; }
+    if(!p.history){ p.history=[]; changed=true; }
+  });
+  db.jobs.forEach(j=>{
+    if(!j.id){ j.id = 'JOB-' + genId(); changed = true; }
+    if(j.docCount===undefined){ j.docCount=0; changed=true; }
+    if(!j.materials){
+      j.materials = (j.material !== undefined) ? [{ matInvId:j.matInvId||null, name:j.material, qty:j.qty||1 }] : [];
+      changed = true;
+    }
+    if(j.priority===undefined){ j.priority='Normal'; changed=true; }
+    if(j.assignedTo===undefined){ j.assignedTo=''; changed=true; }
+    if(j.internalNotes===undefined){ j.internalNotes=''; changed=true; }
+    if(j.phone===undefined){ j.phone=''; changed=true; }
+  });
+  db.sales.forEach(s=>{ if(!s.id){ s.id = 'RCPT-' + genId(); changed = true; } });
+  db.expenses.forEach(x=>{ if(x.id===undefined || x.id===null){ x.id = Date.now()+Math.random(); changed = true; } });
+  db.proformas.forEach(p=>{
+    if(!p.id){ p.id = genId(); changed = true; }
+    if(p.docCount===undefined){ p.docCount = 0; changed = true; }
+    if(p.status===undefined){ p.status='Ongoing'; changed=true; }
+    if(p.cost===undefined){ p.cost=0; changed=true; }
+    if(!p.items){
+      p.items = (p.amount !== undefined) ? [{ invId:null, name:p.description||'Service', qty:1, unitPrice: parseFloat(p.amount)||0 }] : [];
+      changed = true;
+    }
+    if(p.type===undefined){ p.type='Printing Service'; changed=true; }
+    if(p.discount===undefined){ p.discount=0; changed=true; }
+    if(p.vat===undefined){ p.vat=0; changed=true; }
+    if(p.phone===undefined){ p.phone=''; changed=true; }
+  });
+  if (!db.settings) { db.settings = { staffTabs: DEFAULT_STAFF_TABS.slice() }; changed = true; }
+  if (!db.settings.staffTabs) { db.settings.staffTabs = DEFAULT_STAFF_TABS.slice(); changed = true; }
+  if (!db.customers) { db.customers = []; changed = true; }
+  if (!db.activityLog) { db.activityLog = []; changed = true; }
+  if(changed) persist();
+}
+
+function showToast(message, type){
+  type = type || 'success';
+  const container = document.getElementById('toastContainer');
+  const bg = type==='danger' ? 'var(--danger)' : type==='info' ? 'var(--slate)' : 'var(--success)';
+  const el = document.createElement('div');
+  el.className = 'toast align-items-center border-0';
+  el.style.background = bg; el.style.color = '#fff';
+  el.setAttribute('role','alert');
+  el.innerHTML = '<div class="d-flex"><div class="toast-body">'+message+'</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>';
+  container.appendChild(el);
+  const t = new bootstrap.Toast(el, { delay: 3200 });
+  t.show();
+  el.addEventListener('hidden.bs.toast', ()=> el.remove());
+}
+
+function confirmAction(message){
+  return new Promise(resolve=>{
+    const modalEl = document.getElementById('confirmModal');
+    document.getElementById('confirmMessage').textContent = message;
+    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+    const okBtn = document.getElementById('confirmOkBtn');
+    let decided = false;
+    const onOk = ()=>{ decided = true; resolve(true); modal.hide(); };
+    const onHidden = ()=>{ okBtn.removeEventListener('click', onOk); if(!decided) resolve(false); modalEl.removeEventListener('hidden.bs.modal', onHidden); };
+    okBtn.addEventListener('click', onOk, { once:true });
+    modalEl.addEventListener('hidden.bs.modal', onHidden, { once:true });
+    modal.show();
+  });
+}
+
+function toggleSidebar(forceClose){
+  const sb = document.getElementById('sidebarNav');
+  const bd = document.getElementById('sidebarBackdrop');
+  const open = forceClose === true ? false : !sb.classList.contains('sidebar-open');
+  sb.classList.toggle('sidebar-open', open);
+  bd.classList.toggle('show', open);
+}
+function toggleSidebarCollapse(){
+  const sb = document.getElementById('sidebarNav');
+  const collapsed = sb.classList.toggle('collapsed');
+  document.getElementById('sidebarToggleBtn').innerHTML = collapsed ? '&rsaquo;' : '&lsaquo;';
+  localStorage.setItem('mesi_sidebar_collapsed', collapsed ? '1':'0');
+}
+
+function downloadFile(filename, content, type){
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function animateNumber(el, to, prefix, decimals){
+  if (!el) return;
+  prefix = prefix||''; decimals = decimals===undefined?0:decimals;
+  const from = parseFloat((el.textContent||'').replace(/[^0-9.\-]/g,'')) || 0;
+  if (Math.abs(to-from) < 0.01){ el.textContent = prefix+to.toFixed(decimals); return; }
+  const duration = 450, start = performance.now();
+  function tick(now){
+    const p = Math.min((now-start)/duration, 1);
+    const eased = 1 - Math.pow(1-p, 3);
+    el.textContent = prefix + (from + (to-from)*eased).toFixed(decimals);
+    if (p<1) requestAnimationFrame(tick); else el.textContent = prefix+to.toFixed(decimals);
+  }
+  requestAnimationFrame(tick);
+}
+function colorBySign(el, value){
+  if (!el) return;
+  el.classList.remove('text-success','text-danger');
+  el.classList.add(value>=0 ? 'text-success' : 'text-danger');
+}
+
+function daysUntil(dateStr){
+  const target = new Date(dateStr); target.setHours(0,0,0,0);
+  const today = new Date(); today.setHours(0,0,0,0);
+  return Math.round((target-today)/86400000);
+}
+function formatCountdown(days){
+  if (isNaN(days)) return { text:'-', cls:'text-muted' };
+  if (days<0) return { text:'Overdue by '+Math.abs(days)+' day'+(Math.abs(days)===1?'':'s'), cls:'text-danger' };
+  if (days===0) return { text:'Due today', cls:'text-danger' };
+  if (days<=3) return { text:'Due in '+days+' day'+(days===1?'':'s'), cls:'text-danger' };
+  if (days<=7) return { text:'Due in '+days+' days', cls:'text-warning' };
+  return { text:'Due in '+days+' days', cls:'text-muted' };
+}
+
+/* ---- shared line-item row builder (job materials / proforma items) ---- */
+function addLineItemRow(containerId, datalistId, prefillName, prefillQty, extraFieldHtml){
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const row = document.createElement('div');
+  row.className = 'row g-2 mb-2 line-item-row';
+  row.innerHTML = '<div class="col"><input type="text" class="form-control li-name" list="'+datalistId+'" placeholder="Item / Material" value="'+(prefillName?prefillName.replace(/"/g,'&quot;'):'')+'"></div>'+
+    '<div class="col-2"><input type="number" class="form-control li-qty" min="1" value="'+(prefillQty||1)+'" placeholder="Qty"></div>'+
+    (extraFieldHtml||'')+
+    '<div class="col-2"><button type="button" class="btn btn-outline-danger w-100" onclick="this.closest(\'.line-item-row\').remove()">&times;</button></div>';
+  container.appendChild(row);
+}
+function collectLineItems(containerId, includePrice){
+  const rows = document.querySelectorAll('#'+containerId+' .line-item-row');
+  const items = [];
+  rows.forEach(row=>{
+    const name = row.querySelector('.li-name').value.trim();
+    const qty = parseInt(row.querySelector('.li-qty').value,10);
+    if (!name || !qty || qty<1) return;
+    const item = { name, qty };
+    if (includePrice){ const pi = row.querySelector('.li-price'); item.unitPrice = pi ? (parseFloat(pi.value)||0) : 0; }
+    items.push(item);
+  });
+  return items;
+}
+
+/* ---- customers ---- */
+function refreshCustomerSuggestions(){
+  const dl = document.getElementById('customerSuggestions');
+  if (!dl) return;
+  dl.innerHTML = db.customers.map(c=>'<option value="'+c.name+'">').join('');
+}
+function findOrCreateCustomer(name, phone){
+  if (!name) return null;
+  let c = db.customers.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if (!c){ c = { id:genId(), name, phone:phone||'', createdAt:new Date().toISOString() }; db.customers.push(c); }
+  else if (phone && !c.phone){ c.phone = phone; }
+  return c;
+}
+
+/* ---- inventory stock movement ---- */
+function logStockMovement(invId, delta, reason){
+  const item = db.inventory.find(p=>p.id===invId);
+  if (!item) return;
+  if (!item.history) item.history = [];
+  item.history.unshift({ date:new Date().toISOString(), delta, reason, balanceAfter:item.stock });
+  if (item.history.length>60) item.history = item.history.slice(0,60);
+}
+
+/* =========================================================
+   AUTH
+   ========================================================= */
+function showScreen(which){
+  document.getElementById('setupScreen').classList.toggle('d-none', which!=='setup');
+  document.getElementById('loginScreen').classList.toggle('d-none', which!=='login');
+  document.getElementById('appRoot').classList.toggle('d-none', which!=='app');
+}
+function showAuthError(el, msg){ el.textContent = msg; el.classList.remove('d-none'); }
+
+function boot(){
+  migrateLegacyIds();
+  let session = null;
+  try{ session = JSON.parse(sessionStorage.getItem('mesi_session') || 'null'); } catch(e){ session = null; }
+  if (session){
+    const user = db.users.find(u=>u.id===session.userId);
+    if (user){
+      currentUser = { id:user.id, username:user.username, name:user.name, role:user.role };
+      showApp();
+      return;
+    }
+  }
+  showScreen(db.users.length === 0 ? 'setup' : 'login');
+}
+
+function showApp(){
+  showScreen('app');
+  if (window.innerWidth>=768 && localStorage.getItem('mesi_sidebar_collapsed')==='1'){
+    document.getElementById('sidebarNav').classList.add('collapsed');
+    document.getElementById('sidebarToggleBtn').innerHTML = '&rsaquo;';
+  }
+  applyRolePermissions();
+  document.getElementById('userBadgeName').textContent = currentUser.name;
+  document.getElementById('userBadgeRole').textContent = currentUser.role === 'admin' ? 'Admin' : 'Staff';
+  updateApp();
+}
+
+function applyRolePermissions(){
+  const allowed = currentUser.role === 'admin' ? ADMIN_TABS : (db.settings.staffTabs && db.settings.staffTabs.length ? db.settings.staffTabs : DEFAULT_STAFF_TABS);
+  document.querySelectorAll('#mainTabs .nav-link').forEach(link=>{
+    const target = link.getAttribute('data-tab');
+    link.closest('li').classList.toggle('d-none', !allowed.includes(target));
+  });
+  document.querySelectorAll('[data-admin-only]').forEach(el=>{
+    el.classList.toggle('d-none', currentUser.role !== 'admin');
+  });
+  const defaultTab = currentUser.role === 'admin' ? 'dashboard' : (allowed.includes('pos') ? 'pos' : (allowed[0] || 'dashboard'));
+  const defaultLink = document.querySelector('#mainTabs .nav-link[data-tab="'+defaultTab+'"]');
+  if (defaultLink){ bootstrap.Tab.getOrCreateInstance(defaultLink).show(); }
+}
+
+function logout(){
+  sessionStorage.removeItem('mesi_session');
+  currentUser = null;
+  const lf = document.getElementById('loginForm'); if(lf) lf.reset();
+  showScreen(db.users.length === 0 ? 'setup' : 'login');
+}
+
+document.getElementById('setupForm').onsubmit = async (e)=>{
+  e.preventDefault();
+  const name = document.getElementById('su-name').value.trim();
+  const username = document.getElementById('su-username').value.trim().toLowerCase();
+  const pw = document.getElementById('su-pass').value;
+  const pw2 = document.getElementById('su-pass2').value;
+  const errEl = document.getElementById('setupError');
+  errEl.classList.add('d-none');
+  if (!name || !username || !pw) return showAuthError(errEl, 'Please fill in all fields.');
+  if (pw.length < 6) return showAuthError(errEl, 'Password must be at least 6 characters.');
+  if (pw !== pw2) return showAuthError(errEl, 'Passwords do not match.');
+  const salt = genSalt();
+  const passHash = await hashPassword(pw, salt);
+  const user = { id: genId(), username, name, role:'admin', salt, passHash, createdAt: new Date().toISOString() };
+  db.users.push(user);
+  persist();
+  currentUser = { id:user.id, username:user.username, name:user.name, role:user.role };
+  sessionStorage.setItem('mesi_session', JSON.stringify({ userId: user.id }));
+  logActivity('Created Admin account and set up the system');
+  persist();
+  showApp();
+};
+
+document.getElementById('loginForm').onsubmit = async (e)=>{
+  e.preventDefault();
+  const username = document.getElementById('li-username').value.trim().toLowerCase();
+  const pw = document.getElementById('li-pass').value;
+  const errEl = document.getElementById('loginError');
+  errEl.classList.add('d-none');
+  const user = db.users.find(u=>u.username.toLowerCase()===username);
+  if (!user) return showAuthError(errEl, 'Incorrect username or password.');
+  const hash = await hashPassword(pw, user.salt);
+  if (hash !== user.passHash) return showAuthError(errEl, 'Incorrect username or password.');
+  currentUser = { id:user.id, username:user.username, name:user.name, role:user.role };
+  sessionStorage.setItem('mesi_session', JSON.stringify({ userId: user.id }));
+  e.target.reset();
+  logActivity('Signed in');
+  persist();
+  showApp();
+};
+
+/* =========================================================
+   TEAM / USERS + STAFF PERMISSIONS + ACTIVITY LOG (Settings)
+   ========================================================= */
+function renderUsers(){
+  if (!currentUser || currentUser.role !== 'admin') return;
+  const body = document.getElementById('usersBody');
+  body.innerHTML = '';
+  db.users.forEach(u=>{
+    body.innerHTML += '<tr>'+
+      '<td><strong>'+u.name+'</strong>'+(u.id===currentUser.id?' <span class="badge bg-secondary">You</span>':'')+'</td>'+
+      '<td>@'+u.username+'</td>'+
+      '<td><span class="badge '+(u.role==='admin'?'bg-dark':'badge-ok')+'">'+(u.role==='admin'?'Admin':'Staff')+'</span></td>'+
+      '<td><button class="btn btn-sm btn-outline-secondary" onclick="openUserModal(\''+u.id+'\')">Edit</button> '+
+      '<button class="btn btn-sm btn-outline-danger" onclick="deleteUser(\''+u.id+'\')" '+(u.id===currentUser.id?'disabled title="You cannot delete your own account while logged in"':'')+'>Delete</button></td>'+
+      '</tr>';
+  });
+}
+function openUserModal(id){
+  const form = document.getElementById('userForm');
+  form.reset();
+  document.getElementById('u-id').value = '';
+  document.getElementById('u-pass').required = true;
+  document.getElementById('userModalLabel').textContent = 'Add Team Member';
+  document.getElementById('u-pass-hint').classList.add('d-none');
+  if (id){
+    const u = db.users.find(x=>x.id===id);
+    if (!u) return;
+    document.getElementById('u-id').value = u.id;
+    document.getElementById('u-name').value = u.name;
+    document.getElementById('u-username').value = u.username;
+    document.getElementById('u-role').value = u.role;
+    document.getElementById('u-pass').required = false;
+    document.getElementById('userModalLabel').textContent = 'Edit Team Member';
+    document.getElementById('u-pass-hint').classList.remove('d-none');
+  }
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('userModal')).show();
+}
+document.getElementById('userForm').onsubmit = async (e)=>{
+  e.preventDefault();
+  const id = document.getElementById('u-id').value;
+  const name = document.getElementById('u-name').value.trim();
+  const username = document.getElementById('u-username').value.trim().toLowerCase();
+  const role = document.getElementById('u-role').value;
+  const pw = document.getElementById('u-pass').value;
+  const dupe = db.users.find(u=>u.username.toLowerCase()===username && u.id!==id);
+  if (dupe) return showToast('That username is already taken.', 'danger');
+  if (id){
+    const u = db.users.find(x=>x.id===id);
+    if (!u) return;
+    if (u.role==='admin' && role!=='admin'){
+      const adminCount = db.users.filter(x=>x.role==='admin').length;
+      if (adminCount<=1) return showToast('At least one Admin account is required.', 'danger');
+    }
+    u.name = name; u.username = username; u.role = role;
+    if (pw){ if(pw.length<6) return showToast('Password must be at least 6 characters.','danger'); u.salt = genSalt(); u.passHash = await hashPassword(pw, u.salt); }
+    if (u.id === currentUser.id){ currentUser.name = name; currentUser.role = role; }
+    logActivity('Updated team member: '+name);
+  } else {
+    if (!pw || pw.length<6) return showToast('Password must be at least 6 characters.', 'danger');
+    const salt = genSalt();
+    const passHash = await hashPassword(pw, salt);
+    db.users.push({ id: genId(), username, name, role, salt, passHash, createdAt: new Date().toISOString() });
+    logActivity('Added team member: '+name+' ('+role+')');
+  }
+  bootstrap.Modal.getInstance(document.getElementById('userModal')).hide();
+  saveData();
+  showToast('Team member saved.', 'success');
+  if (id === (currentUser && currentUser.id)){ document.getElementById('userBadgeName').textContent = currentUser.name; document.getElementById('userBadgeRole').textContent = currentUser.role==='admin'?'Admin':'Staff'; applyRolePermissions(); }
+};
+async function deleteUser(id){
+  if (currentUser && id === currentUser.id) return;
+  const u = db.users.find(x=>x.id===id);
+  if (!u) return;
+  if (u.role==='admin'){
+    const adminCount = db.users.filter(x=>x.role==='admin').length;
+    if (adminCount<=1) return showToast('At least one Admin account is required.', 'danger');
+  }
+  const ok = await confirmAction('Remove '+u.name+' from the team? They will not be able to sign in anymore.');
+  if (!ok) return;
+  db.users = db.users.filter(x=>x.id!==id);
+  logActivity('Removed team member: '+u.name);
+  saveData();
+  showToast('Team member removed.', 'success');
+}
+function renderStaffPermChecklist(){
+  if (!currentUser || currentUser.role !== 'admin') return;
+  const el = document.getElementById('staffPermChecklist');
+  if (!el) return;
+  const current = db.settings.staffTabs || DEFAULT_STAFF_TABS;
+  el.innerHTML = TOGGLEABLE_TABS.map(t=>'<div class="col-6 col-md-4"><div class="form-check">'+
+    '<input class="form-check-input staff-perm-check" type="checkbox" value="'+t.key+'" id="perm-'+t.key+'" '+(current.includes(t.key)?'checked':'')+'>'+
+    '<label class="form-check-label" for="perm-'+t.key+'">'+t.label+'</label></div></div>').join('');
+}
+function saveStaffPermissions(){
+  const checked = Array.from(document.querySelectorAll('.staff-perm-check:checked')).map(c=>c.value);
+  db.settings.staffTabs = checked;
+  logActivity('Updated staff panel permissions');
+  persist();
+  showToast('Staff permissions updated.', 'success');
+}
+function renderActivityLog(){
+  if (!currentUser || currentUser.role !== 'admin') return;
+  const el = document.getElementById('activityLogList');
+  if (!el) return;
+  const entries = db.activityLog.slice(0,40);
+  el.innerHTML = entries.length ? entries.map(a=>'<div class="d-flex justify-content-between countdown-row"><span><strong>'+a.user+'</strong> — '+a.action+'</span><span class="text-muted small">'+new Date(a.date).toLocaleString()+'</span></div>').join('') : '<p class="text-muted small mb-0">No activity recorded yet.</p>';
+}
+
+/* =========================================================
+   INVENTORY
+   ========================================================= */
+function renderInventory(){
+  if (!currentUser) return;
+  const isAdmin = currentUser.role === 'admin';
+  document.getElementById('invCostHeader').classList.toggle('d-none', !isAdmin);
+  const body = document.getElementById('inventoryBody');
+  const query = document.getElementById('invSearch').value.toLowerCase();
+  const filtered = db.inventory.filter(p=>p.name.toLowerCase().includes(query));
+  body.innerHTML = '';
+  if (!filtered.length){ body.innerHTML = '<tr><td colspan="6" class="empty-state">No products match. '+(isAdmin?'Add one to get started.':'')+'</td></tr>'; return; }
+  filtered.forEach(p=>{
+    const isLow = p.stock <= p.minStock;
+    body.innerHTML += '<tr>'+
+      '<td><strong>'+p.name+'</strong></td>'+
+      '<td><span class="badge" style="background:'+categoryColor(p.cat)+'22;color:'+categoryColor(p.cat)+';border:1px solid '+categoryColor(p.cat)+'55;">'+p.cat+'</span></td>'+
+      (isAdmin ? '<td>$'+p.cost.toFixed(2)+'</td>' : '')+
+      '<td>$'+p.price.toFixed(2)+'</td>'+
+      '<td><span class="badge '+(isLow?'badge-low':'badge-ok')+'">'+p.stock+' '+(p.unit||'pcs')+'</span></td>'+
+      '<td><button onclick="openRestockModal(\''+p.id+'\')" class="btn btn-sm btn-outline-success fw-bold">Restock</button>'+
+      (isAdmin ? ' <button onclick="openProdModal(\''+p.id+'\')" class="btn btn-sm btn-outline-secondary">Edit</button>' : '')+
+      '</td></tr>';
+  });
+}
+function openProdModal(id){
+  const form = document.getElementById('prodForm');
+  form.reset();
+  document.getElementById('p-id').value = '';
+  document.getElementById('prodModalLabel').textContent = 'New Product';
+  document.getElementById('prodDeleteBtn').classList.add('d-none');
+  document.getElementById('prodHistoryBtn').classList.add('d-none');
+  document.getElementById('n-unit').value = 'pcs';
+  if (id){
+    const p = db.inventory.find(x=>x.id===id);
+    if (!p) return;
+    document.getElementById('p-id').value = p.id;
+    document.getElementById('n-name').value = p.name;
+    document.getElementById('n-cat').value = p.cat;
+    document.getElementById('n-cost').value = p.cost;
+    document.getElementById('n-sale').value = p.price;
+    document.getElementById('n-stock').value = p.stock;
+    document.getElementById('n-unit').value = p.unit || 'pcs';
+    document.getElementById('n-min').value = p.minStock;
+    document.getElementById('prodModalLabel').textContent = 'Edit Product';
+    document.getElementById('prodDeleteBtn').classList.remove('d-none');
+    document.getElementById('prodHistoryBtn').classList.remove('d-none');
+  }
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('prodModal')).show();
+}
+document.getElementById('prodForm').onsubmit = (e)=>{
+  e.preventDefault();
+  const id = document.getElementById('p-id').value;
+  const cost = parseFloat(document.getElementById('n-cost').value);
+  const price = parseFloat(document.getElementById('n-sale').value);
+  const stock = parseInt(document.getElementById('n-stock').value,10);
+  const minStock = parseInt(document.getElementById('n-min').value,10);
+  const unit = document.getElementById('n-unit').value.trim() || 'pcs';
+  if (cost<0||price<0||stock<0||minStock<0) return showToast('Values cannot be negative.', 'danger');
+  if (id){
+    const p = db.inventory.find(x=>x.id===id);
+    if (!p) return;
+    const stockDelta = stock - p.stock;
+    p.name = document.getElementById('n-name').value; p.cat = document.getElementById('n-cat').value;
+    p.cost = cost; p.price = price; p.stock = stock; p.minStock = minStock; p.unit = unit;
+    if (stockDelta !== 0) logStockMovement(p.id, stockDelta, 'Manual edit');
+    logActivity('Edited product: '+p.name);
+  } else {
+    const newProd = { id: genId(), name:document.getElementById('n-name').value, cat:document.getElementById('n-cat').value, cost, price, stock, minStock, unit, history:[] };
+    db.inventory.push(newProd);
+    if (stock>0) logStockMovement(newProd.id, stock, 'Initial stock');
+    logActivity('Added product: '+newProd.name);
+  }
+  bootstrap.Modal.getInstance(document.getElementById('prodModal')).hide();
+  e.target.reset(); saveData();
+  showToast('Product saved.', 'success');
+};
+async function deleteProduct(id){
+  const p = db.inventory.find(x=>x.id===id);
+  if (!p) return;
+  const ok = await confirmAction('Delete "'+p.name+'" from inventory? This cannot be undone.');
+  if (!ok) return;
+  db.inventory = db.inventory.filter(x=>x.id!==id);
+  logActivity('Deleted product: '+p.name);
+  const m = bootstrap.Modal.getInstance(document.getElementById('prodModal')); if (m) m.hide();
+  saveData();
+  showToast('Product deleted.', 'success');
+}
+function openRestockModal(id){
+  const item = db.inventory.find(p=>p.id===id);
+  if (!item) return;
+  document.getElementById('restock-id').value = id;
+  document.getElementById('restockProdName').textContent = item.name;
+  document.getElementById('restockCurrentStock').textContent = item.stock + ' ' + (item.unit||'pcs');
+  document.getElementById('restock-qty').value = '';
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('restockModal')).show();
+}
+document.getElementById('restockForm').onsubmit = (e)=>{
+  e.preventDefault();
+  const id = document.getElementById('restock-id').value;
+  const qty = parseInt(document.getElementById('restock-qty').value,10);
+  const item = db.inventory.find(p=>p.id===id);
+  if (!item || !qty || qty<1) return;
+  item.stock += qty;
+  logStockMovement(item.id, qty, 'Restock');
+  logActivity('Restocked '+item.name+' (+'+qty+' '+(item.unit||'pcs')+')');
+  bootstrap.Modal.getInstance(document.getElementById('restockModal')).hide();
+  saveData();
+  showToast('Added '+qty+' '+(item.unit||'pcs')+' to '+item.name+'.', 'success');
+};
+function openStockHistory(id){
+  const item = db.inventory.find(p=>p.id===id);
+  if (!item) return;
+  document.getElementById('stockHistoryLabel').textContent = 'Stock History — '+item.name;
+  const hist = item.history || [];
+  const listEl = document.getElementById('stockHistoryList');
+  listEl.innerHTML = hist.length ? hist.map(h=>{
+    const sign = h.delta>0 ? '+' : '';
+    const cls = h.delta>0 ? 'text-success' : 'text-danger';
+    return '<div class="d-flex justify-content-between countdown-row"><span>'+new Date(h.date).toLocaleString()+' — '+h.reason+'</span><span class="'+cls+' fw-bold">'+sign+h.delta+' '+(item.unit||'pcs')+'</span></div>';
+  }).join('') : '<p class="text-muted small mb-0">No movement recorded yet.</p>';
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('stockHistoryModal')).show();
+}
+
+/* =========================================================
+   POS + SALES HISTORY (same page) — search add, hold/resume
+   ========================================================= */
+function renderPOSSelect(){
+  const dl = document.getElementById('posProdSuggestions');
+  dl.innerHTML = '';
+  db.inventory.forEach(p=>{ if (p.stock>0) dl.innerHTML += '<option value="'+p.name+'">'; });
+}
+function addToCartBySearch(){
+  const name = document.getElementById('posProdSearch').value.trim();
+  const qty = parseInt(document.getElementById('posQty').value,10);
+  if (!name || !qty || qty<1) return showToast('Search and select a product first.', 'danger');
+  const item = db.inventory.find(p=>p.name.toLowerCase()===name.toLowerCase());
+  if (!item) return showToast('No matching product in stock.', 'danger');
+  if (qty > item.stock) return showToast('Insufficient stock!', 'danger');
+  const existing = cart.find(c=>c.invId===item.id);
+  if (existing){ if (existing.qty+qty > item.stock) return showToast('Exceeds available stock!', 'danger'); existing.qty += qty; }
+  else { cart.push({ invId:item.id, name:item.name, price:item.price, cost:item.cost, qty }); }
+  document.getElementById('posProdSearch').value = '';
+  document.getElementById('posQty').value = 1;
+  renderCart();
+}
+function removeFromCart(idx){ cart.splice(idx,1); renderCart(); }
+function clearCart(){ cart = []; renderCart(); document.getElementById('cartDiscount').value = 0; document.getElementById('cartVat').checked = false; }
+function renderCart(){
+  const body = document.getElementById('cartBody');
+  body.innerHTML = '';
+  cart.forEach((c,i)=>{
+    body.innerHTML += '<tr><td>'+c.name+'</td><td>'+c.qty+'</td><td>$'+c.price.toFixed(2)+'</td><td>$'+(c.price*c.qty).toFixed(2)+'</td>'+
+      '<td><button class="btn btn-sm btn-outline-danger" onclick="removeFromCart('+i+')">&times;</button></td></tr>';
+  });
+  calculateTotal();
+}
+function calculateTotal(){
+  const sub = cart.reduce((sum,item)=>sum+(item.price*item.qty),0);
+  const discRaw = parseFloat(document.getElementById('cartDiscount').value)||0;
+  const vatOn = document.getElementById('cartVat').checked;
+  const vat = vatOn ? Math.max(sub-discRaw,0)*0.15 : 0;
+  const total = sub - discRaw + vat;
+  document.getElementById('cartSubtotal').innerText = '$'+sub.toFixed(2);
+  document.getElementById('cartVatAmt').innerText = '$'+vat.toFixed(2);
+  document.getElementById('cartTotal').innerText = '$'+total.toFixed(2);
+  document.getElementById('discountWarning').classList.toggle('d-none', discRaw<=sub);
+  return { sub, disc:discRaw, vat, total };
+}
+function holdSale(){
+  if (!cart.length) return showToast('Cart is empty — nothing to hold.', 'danger');
+  heldSales.push({ id:'HOLD-'+Date.now().toString().slice(-5), cart:[...cart], customer:document.getElementById('posCustomer').value, phone:document.getElementById('posCustomerPhone').value, discount:document.getElementById('cartDiscount').value, vat:document.getElementById('cartVat').checked, heldAt:new Date().toISOString() });
+  clearCart();
+  document.getElementById('posCustomer').value=''; document.getElementById('posCustomerPhone').value='';
+  renderHeldSales();
+  showToast('Sale held. Resume it anytime before checkout.', 'info');
+}
+function resumeHeldSale(id){
+  const idx = heldSales.findIndex(h=>h.id===id);
+  if (idx<0) return;
+  const h = heldSales[idx];
+  cart = h.cart; heldSales.splice(idx,1);
+  document.getElementById('posCustomer').value = h.customer||'';
+  document.getElementById('posCustomerPhone').value = h.phone||'';
+  document.getElementById('cartDiscount').value = h.discount||0;
+  document.getElementById('cartVat').checked = !!h.vat;
+  renderCart();
+  renderHeldSales();
+  showToast('Held sale resumed.', 'success');
+}
+function renderHeldSales(){
+  const el = document.getElementById('heldSalesList');
+  if (!el) return;
+  el.innerHTML = heldSales.length ? '<div class="small text-muted mb-1">Held sales:</div>'+heldSales.map(h=>'<div class="d-flex justify-content-between align-items-center border rounded p-2 mb-1"><span class="small">'+h.id+' — '+(h.customer||'Walk-in')+' ('+h.cart.length+' items)</span><button class="btn btn-sm btn-outline-primary" onclick="resumeHeldSale(\''+h.id+'\')">Resume</button></div>').join('') : '';
+}
+function processSale(){
+  if (cart.length===0) return showToast('Cart is empty.', 'danger');
+  const vals = calculateTotal();
+  if (vals.disc > vals.sub) return showToast("Discount can't exceed the subtotal.", 'danger');
+  const totalCost = cart.reduce((sum,item)=>sum+(item.cost*item.qty),0);
+  const receiptId = 'RCPT-' + Date.now().toString().slice(-6);
+  const now = new Date();
+  const customerName = document.getElementById('posCustomer').value || 'Walk-in Customer';
+  const customerPhone = document.getElementById('posCustomerPhone').value.trim();
+  if (customerName !== 'Walk-in Customer') findOrCreateCustomer(customerName, customerPhone);
+  const saleRecord = {
+    id: receiptId,
+    customer: customerName, phone: customerPhone,
+    date: now.toLocaleString(),
+    dateISO: now.toISOString(),
+    items: [...cart],
+    subtotal: vals.sub, discount: vals.disc, vat: vals.vat, total: vals.total,
+    profit: (vals.total - vals.vat) - totalCost,
+    paymentMethod: document.getElementById('posPayment').value,
+    createdBy: currentUser.name
+  };
+  db.sales.push(saleRecord);
+  cart.forEach(c=>{ const item = db.inventory.find(p=>p.id===c.invId); if (item){ item.stock -= c.qty; logStockMovement(item.id, -c.qty, 'Sale '+saleRecord.id); } });
+  const shouldPrint = document.getElementById('posPrintReceipt').checked;
+  clearCart();
+  document.getElementById('posCustomer').value = '';
+  document.getElementById('posCustomerPhone').value = '';
+  logActivity('Completed sale '+saleRecord.id+' — $'+vals.total.toFixed(2));
+  saveData();
+  showToast('Sale logged: '+saleRecord.id, 'success');
+  if (shouldPrint) printReceipt('sale', saleRecord);
+}
+function renderSalesHistory(){
+  const body = document.getElementById('salesHistoryBody');
+  body.innerHTML = '';
+  if (!db.sales.length){ body.innerHTML = '<tr><td colspan="7" class="empty-state">No sales recorded yet.</td></tr>'; return; }
+  db.sales.slice(-20).reverse().forEach(s=>{
+    const summary = s.items.map(i=>i.name+' (x'+i.qty+')').join(', ');
+    body.innerHTML += '<tr><td><strong>'+s.id+'</strong></td><td>'+s.date+'</td><td>'+s.customer+'</td>'+
+      '<td><small class="text-muted">'+summary+'</small></td><td>$'+s.total.toFixed(2)+'</td>'+
+      '<td class="text-success">$'+s.profit.toFixed(2)+'</td><td><small class="text-muted">'+(s.createdBy||'-')+'</small></td></tr>';
+  });
+}
+
+/* =========================================================
+   EXPENSES — due dates, recurrence, countdown
+   ========================================================= */
+function renderExpenses(){
+  if (!currentUser || currentUser.role !== 'admin') return;
+  const body = document.getElementById('expensesBody');
+  body.innerHTML = '';
+  if (!db.expenses.length){ body.innerHTML = '<tr><td colspan="6" class="empty-state">No expenses logged yet.</td></tr>'; return; }
+  db.expenses.slice().reverse().forEach(exp=>{
+    body.innerHTML += '<tr><td>'+exp.date+'</td><td>'+exp.desc+'</td><td><span class="badge bg-secondary">'+exp.cat+'</span></td>'+
+      '<td class="text-danger">$'+exp.amount.toFixed(2)+'</td><td><small class="text-muted">'+(exp.createdBy||'-')+'</small></td>'+
+      '<td><button class="btn btn-sm btn-outline-secondary" onclick="editExpense('+JSON.stringify(exp.id)+')">Edit</button> '+
+      '<button class="btn btn-sm btn-outline-danger" onclick="deleteExpense('+JSON.stringify(exp.id)+')">Delete</button></td></tr>';
+  });
+  renderUpcomingExpenses();
+}
+function renderUpcomingExpenses(){
+  const list = document.getElementById('upcomingExpensesList');
+  if (!list) return;
+  const withDue = db.expenses.filter(e=>e.dueDate).sort((a,b)=> new Date(a.dueDate) - new Date(b.dueDate));
+  if (!withDue.length){ list.innerHTML = '<p class="text-muted small mb-0">No upcoming due dates. Add a due date when logging an expense to track it here.</p>'; return; }
+  list.innerHTML = withDue.map(e=>{
+    const cd = formatCountdown(daysUntil(e.dueDate));
+    const recurBadge = (e.recurrence && e.recurrence!=='none') ? '<span class="badge bg-light text-dark border ms-1">'+e.recurrence+'</span>' : '';
+    return '<div class="d-flex justify-content-between align-items-center countdown-row">'+
+      '<div><strong>'+e.desc+'</strong> <span class="text-muted small">'+e.cat+'</span>'+recurBadge+'</div>'+
+      '<div class="text-end me-3"><div class="text-danger">$'+e.amount.toFixed(2)+'</div><div class="small '+cd.cls+'">'+cd.text+'</div></div>'+
+      '<button class="btn btn-sm btn-outline-success" onclick="markExpenseDuePaid('+JSON.stringify(e.id)+')">Mark Paid</button>'+
+      '</div>';
+  }).join('');
+}
+function markExpenseDuePaid(id){
+  const ex = db.expenses.find(x=>x.id===id);
+  if (!ex) return;
+  if (ex.recurrence && ex.recurrence!=='none'){
+    const d = new Date(ex.dueDate);
+    if (ex.recurrence==='daily') d.setDate(d.getDate()+1);
+    else if (ex.recurrence==='weekly') d.setDate(d.getDate()+7);
+    else if (ex.recurrence==='monthly') d.setMonth(d.getMonth()+1);
+    ex.dueDate = d.toISOString().slice(0,10);
+    saveData();
+    showToast('Marked paid — next due date scheduled.', 'success');
+  } else {
+    ex.dueDate = null;
+    saveData();
+    showToast('Marked paid.', 'success');
+  }
+}
+document.getElementById('expenseForm').onsubmit = (e)=>{
+  e.preventDefault();
+  const editIdRaw = document.getElementById('exp-id').value;
+  const amount = parseFloat(document.getElementById('exp-amt').value);
+  if (!(amount>0)) return showToast('Amount must be greater than zero.', 'danger');
+  const dueDate = document.getElementById('exp-due').value || null;
+  const recurrence = document.getElementById('exp-recur').value;
+  if (editIdRaw !== ''){
+    const editId = Number(editIdRaw);
+    const ex = db.expenses.find(x=>x.id===editId);
+    if (!ex) return;
+    ex.desc = document.getElementById('exp-desc').value; ex.cat = document.getElementById('exp-cat').value;
+    ex.amount = amount; ex.date = document.getElementById('exp-date').value;
+    ex.dueDate = dueDate; ex.recurrence = recurrence;
+    logActivity('Updated expense: '+ex.desc);
+  } else {
+    db.expenses.push({ id: Date.now()+Math.random(), desc:document.getElementById('exp-desc').value, cat:document.getElementById('exp-cat').value, amount, date:document.getElementById('exp-date').value, dueDate, recurrence, createdBy: currentUser.name });
+    logActivity('Logged expense: '+document.getElementById('exp-desc').value+' — $'+amount.toFixed(2));
+  }
+  cancelExpenseEdit();
+  saveData();
+  showToast('Expense saved.', 'success');
+};
+function editExpense(id){
+  const ex = db.expenses.find(x=>x.id===id);
+  if (!ex) return;
+  document.getElementById('exp-id').value = ex.id;
+  document.getElementById('exp-desc').value = ex.desc;
+  document.getElementById('exp-cat').value = ex.cat;
+  document.getElementById('exp-amt').value = ex.amount;
+  document.getElementById('exp-date').value = ex.date;
+  document.getElementById('exp-due').value = ex.dueDate || '';
+  document.getElementById('exp-recur').value = ex.recurrence || 'none';
+  document.getElementById('expenseSubmitBtn').textContent = 'Update Expense';
+  document.getElementById('expenseCancelEdit').classList.remove('d-none');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+function cancelExpenseEdit(){
+  document.getElementById('expenseForm').reset();
+  document.getElementById('exp-id').value = '';
+  document.getElementById('expenseSubmitBtn').textContent = 'Log Expense';
+  document.getElementById('expenseCancelEdit').classList.add('d-none');
+}
+async function deleteExpense(id){
+  const ex = db.expenses.find(x=>x.id===id);
+  if (!ex) return;
+  const ok = await confirmAction('Delete this expense ('+ex.desc+', $'+ex.amount.toFixed(2)+')?');
+  if (!ok) return;
+  db.expenses = db.expenses.filter(x=>x.id!==id);
+  logActivity('Deleted expense: '+ex.desc);
+  saveData();
+  showToast('Expense deleted.', 'success');
+}
+
+/* =========================================================
+   JOBS — multi-material, priority, operator, notes, docs
+   ========================================================= */
+function jobMaterialCost(j){
+  if (!j.materials) return 0;
+  return j.materials.reduce((sum,m)=>{ if(!m.matInvId) return sum; const mat=db.inventory.find(p=>p.id===m.matInvId); return sum + (mat?mat.cost*m.qty:0); },0);
+}
+function priorityBadge(priority){
+  const map = { 'Urgent':['var(--danger)','#fff'], 'High':['var(--warning)','#3a2a05'], 'Normal':['var(--accent-soft)','var(--accent-dark)'], 'Low':['var(--slate-soft)','var(--slate)'] };
+  const s = map[priority] || map['Normal'];
+  return '<span class="badge" style="background:'+s[0]+';color:'+s[1]+';">'+(priority||'Normal')+'</span>';
+}
+function buildStepper(job){
+  if (job.status === 'Cancelled') return '<span class="badge bg-secondary">Cancelled</span>';
+  if (job.status === 'Delivered') return '<span class="badge bg-dark">Delivered &check; Locked</span>';
+  const curIdx = JOB_PIPELINE.indexOf(job.status);
+  let html = '<div class="stepper" role="group" aria-label="Job status">';
+  JOB_PIPELINE.forEach((s,i)=>{
+    const state = i<curIdx ? 'done' : i===curIdx ? 'current' : 'todo';
+    html += '<button type="button" class="step-dot step-'+state+'" title="'+s+'" aria-label="'+s+(state==='current'?' (current)':'')+'" onclick="updateJobStatus(\''+job.id+'\',\''+s+'\')"></button>';
+    if (i < JOB_PIPELINE.length-1) html += '<span class="step-line"></span>';
+  });
+  html += '</div><div class="step-label">'+job.status+'</div>';
+  return html;
+}
+function renderJobs(){
+  if (!currentUser) return;
+  const isAdmin = currentUser.role === 'admin';
+  const body = document.getElementById('jobsBody');
+  body.innerHTML = '';
+  if (!db.jobs.length){
+    body.innerHTML = '<tr><td colspan="6" class="empty-state">No jobs yet. Create one to get started.</td></tr>';
+  } else {
+  db.jobs.slice().reverse().forEach(j=>{
+    const price = j.price||0, paid = j.paid||0, balance = price-paid;
+    const isLocked = j.status === 'Delivered';
+    const cancelLink = (!isLocked && j.status!=='Cancelled') ? '<a href="#" class="small text-danger d-block mt-1" onclick="event.preventDefault(); cancelJob(\''+j.id+'\')">Cancel job</a>' : '';
+    const editBtn = isLocked ? '' : '<button class="btn btn-sm btn-outline-secondary" onclick="openJobModal(\''+j.id+'\')">Edit</button> ';
+    const deleteBtn = (isAdmin && !isLocked) ? '<button class="btn btn-sm btn-outline-danger" onclick="deleteJob(\''+j.id+'\')">Delete</button>' : '';
+    const matSummary = (j.materials||[]).map(m=>m.name+' x'+m.qty).join(', ') || '—';
+    const assigned = j.assignedTo ? '<br><small class="text-muted">Assigned: '+j.assignedTo+'</small>' : '';
+    body.innerHTML += '<tr>'+
+      '<td><strong>'+j.id+'</strong> '+priorityBadge(j.priority)+'<br><small class="text-muted">'+j.customer+'</small>'+assigned+'</td>'+
+      '<td>'+j.product+'<br><small class="text-muted">'+matSummary+'</small></td>'+
+      '<td><div class="d-flex justify-content-between small"><span>Total</span><span>$'+price.toFixed(2)+'</span></div>'+
+      '<div class="d-flex justify-content-between small text-success"><span>Paid</span><span>$'+paid.toFixed(2)+'</span></div>'+
+      '<div class="d-flex justify-content-between small '+(balance>0&&!isLocked?'text-danger fw-bold':'')+'"><span>Due</span><span>$'+(isLocked?'0.00':balance.toFixed(2))+'</span></div></td>'+
+      '<td>'+j.due+'</td>'+
+      '<td>'+buildStepper(j)+cancelLink+'</td>'+
+      '<td><div class="d-flex flex-wrap gap-1">'+editBtn+
+      '<button class="btn btn-sm btn-outline-info" onclick="printJobReceipt(\''+j.id+'\')">Print</button>'+
+      '<button class="btn btn-sm btn-outline-secondary" onclick="openDocs(\'job\',\''+j.id+'\',\''+j.id+'\')">Docs ('+(j.docCount||0)+')</button>'+
+      deleteBtn+
+      '</div></td></tr>';
+  });
+  }
+  if (jobsView==='board') renderJobsBoard();
+}
+/* ---- Jobs Kanban board view ---- */
+let jobsView = 'table';
+function setJobsView(v){
+  jobsView = v;
+  document.getElementById('jobsViewTableBtn').classList.toggle('active', v==='table');
+  document.getElementById('jobsViewBoardBtn').classList.toggle('active', v==='board');
+  document.getElementById('jobsTableWrap').classList.toggle('d-none', v!=='table');
+  document.getElementById('jobsBoardWrap').classList.toggle('d-none', v!=='board');
+  if (v==='board') renderJobsBoard();
+}
+function renderJobsBoard(){
+  const wrap = document.getElementById('jobsBoardColumns');
+  if (!wrap) return;
+  wrap.innerHTML = JOB_PIPELINE.map((stage,i)=>{
+    const jobsHere = db.jobs.filter(j=>j.status===stage);
+    const nextStage = JOB_PIPELINE[i+1];
+    const cards = jobsHere.map(j=>'<div class="kanban-card p-2 mb-2">'+
+      '<div class="d-flex justify-content-between align-items-start"><strong class="small">'+j.id+'</strong>'+priorityBadge(j.priority)+'</div>'+
+      '<div class="small text-muted">'+j.customer+'</div>'+
+      '<div class="small">'+j.product+'</div>'+
+      (nextStage ? '<button class="btn btn-sm btn-outline-primary w-100 mt-2" onclick="updateJobStatus(\''+j.id+'\',\''+nextStage+'\')">Advance &rarr; '+nextStage+'</button>' : '<button class="btn btn-sm btn-outline-secondary w-100 mt-2" disabled>Complete</button>')+
+      '</div>').join('');
+    return '<div class="kanban-col"><div class="card p-2" style="background:var(--paper);"><h6 class="small text-uppercase text-muted mb-2">'+stage+' ('+jobsHere.length+')</h6>'+(cards||'<p class="text-muted small mb-0">Empty</p>')+'</div></div>';
+  }).join('');
+}
+function updateJobStatus(id, status){
+  const j = db.jobs.find(x=>x.id===id);
+  if (!j) return;
+  if (j.status === 'Delivered') return;
+  const wasDelivered = j.status === 'Delivered';
+  j.status = status;
+  if (status === 'Delivered' && !wasDelivered) j.deliveredAt = new Date().toISOString();
+  logActivity('Job '+j.id+' status set to '+status);
+  saveData();
+  if (status === 'Delivered') showToast(j.id+' delivered — revenue booked.', 'success');
+}
+async function cancelJob(id){
+  const ok = await confirmAction('Cancel this job? You can reopen it later from Edit.');
+  if (!ok) return;
+  const j = db.jobs.find(x=>x.id===id);
+  if (!j) return;
+  j.status = 'Cancelled';
+  logActivity('Job '+j.id+' cancelled');
+  saveData();
+  showToast('Job cancelled.', 'info');
+}
+document.getElementById('jobModal').addEventListener('show.bs.modal', ()=>{
+  const dl = document.getElementById('matSuggestions');
+  dl.innerHTML = '';
+  db.inventory.forEach(p=>{ dl.innerHTML += '<option value="'+p.name+'">'; });
+  refreshCustomerSuggestions();
+  const statusSel = document.getElementById('j-status');
+  statusSel.innerHTML = '';
+  ALL_STATUSES.forEach(s=>{ statusSel.innerHTML += '<option value="'+s+'">'+s+'</option>'; });
+  const assignedSel = document.getElementById('j-assigned');
+  assignedSel.innerHTML = '<option value="">-- Assign to staff (optional) --</option>';
+  db.users.forEach(u=>{ assignedSel.innerHTML += '<option value="'+u.name+'">'+u.name+'</option>'; });
+
+  document.getElementById('jobMaterialsList').innerHTML = '';
+  const editId = document.getElementById('j-id').value;
+  if (editId){
+    const j = db.jobs.find(x=>x.id===editId);
+    if (j){
+      statusSel.value = j.status;
+      assignedSel.value = j.assignedTo || '';
+      (j.materials||[]).forEach(m=>{ addLineItemRow('jobMaterialsList','matSuggestions', m.name, m.qty); });
+      if (!(j.materials||[]).length) addLineItemRow('jobMaterialsList','matSuggestions');
+    }
+  } else {
+    addLineItemRow('jobMaterialsList','matSuggestions');
+  }
+});
+function openJobModal(id){
+  if (id){
+    const jChk = db.jobs.find(x=>x.id===id);
+    if (jChk && jChk.status === 'Delivered'){ showToast('Delivered jobs are locked and cannot be edited.', 'danger'); return; }
+  }
+  const form = document.getElementById('jobForm');
+  form.reset();
+  document.getElementById('j-id').value = '';
+  document.getElementById('jobModalLabel').textContent = 'Create Print Job';
+  document.getElementById('j-priority').value = 'Normal';
+  if (id){
+    const j = db.jobs.find(x=>x.id===id);
+    if (!j) return;
+    document.getElementById('j-id').value = j.id;
+    document.getElementById('j-cust').value = j.customer;
+    document.getElementById('j-phone').value = j.phone || '';
+    document.getElementById('j-prod').value = j.product;
+    document.getElementById('j-due').value = j.due;
+    document.getElementById('j-priority').value = j.priority || 'Normal';
+    document.getElementById('j-price').value = j.price;
+    document.getElementById('j-paid').value = j.paid;
+    document.getElementById('j-payment').value = j.paymentMethod || 'Cash';
+    document.getElementById('j-notes').value = j.internalNotes || '';
+    document.getElementById('jobModalLabel').textContent = 'Edit Print Job';
+  }
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('jobModal')).show();
+}
+document.getElementById('jobForm').onsubmit = (e)=>{
+  e.preventDefault();
+  const editId = document.getElementById('j-id').value;
+  let existingJob = null;
+  if (editId){
+    existingJob = db.jobs.find(x=>x.id===editId);
+    if (existingJob && existingJob.status === 'Delivered') return showToast('Delivered jobs are locked and cannot be edited.', 'danger');
+  }
+  const rawItems = collectLineItems('jobMaterialsList', false);
+  if (!rawItems.length) return showToast('Add at least one material.', 'danger');
+
+  if (existingJob && existingJob.materials){
+    existingJob.materials.forEach(m=>{ if(m.matInvId){ const inv = db.inventory.find(p=>p.id===m.matInvId); if(inv){ inv.stock += m.qty; logStockMovement(inv.id, m.qty, 'Job '+existingJob.id+' edited (returned)'); } } });
+  }
+  const newMaterials = [];
+  let stockError = null;
+  rawItems.forEach(r=>{
+    const inv = db.inventory.find(p=>p.name.toLowerCase()===r.name.toLowerCase());
+    if (inv){
+      if (!stockError && r.qty > inv.stock) stockError = 'Insufficient stock for '+inv.name+' (only '+inv.stock+' '+(inv.unit||'pcs')+' left).';
+      newMaterials.push({ matInvId: inv.id, name: inv.name, qty: r.qty });
+    } else {
+      newMaterials.push({ matInvId: null, name: r.name, qty: r.qty });
+    }
+  });
+  if (stockError){
+    if (existingJob && existingJob.materials){ existingJob.materials.forEach(m=>{ if(m.matInvId){ const inv=db.inventory.find(p=>p.id===m.matInvId); if(inv) inv.stock -= m.qty; } }); }
+    return showToast(stockError, 'danger');
+  }
+  newMaterials.forEach(m=>{ if(m.matInvId){ const inv = db.inventory.find(p=>p.id===m.matInvId); if(inv){ inv.stock -= m.qty; logStockMovement(inv.id, -m.qty, 'Job '+(existingJob?existingJob.id:'new')); } } });
+
+  const price = parseFloat(document.getElementById('j-price').value)||0;
+  const paid = parseFloat(document.getElementById('j-paid').value)||0;
+  if (price<0||paid<0) return showToast('Amounts cannot be negative.', 'danger');
+  const status = document.getElementById('j-status').value;
+  const customerName = document.getElementById('j-cust').value.trim();
+  const phone = document.getElementById('j-phone').value.trim();
+  findOrCreateCustomer(customerName, phone);
+
+  if (existingJob){
+    const wasDelivered = existingJob.status === 'Delivered';
+    existingJob.customer = customerName; existingJob.phone = phone;
+    existingJob.product = document.getElementById('j-prod').value;
+    existingJob.materials = newMaterials;
+    existingJob.due = document.getElementById('j-due').value;
+    existingJob.priority = document.getElementById('j-priority').value;
+    existingJob.price = price; existingJob.paid = paid;
+    existingJob.paymentMethod = document.getElementById('j-payment').value;
+    existingJob.status = status;
+    existingJob.assignedTo = document.getElementById('j-assigned').value;
+    existingJob.internalNotes = document.getElementById('j-notes').value;
+    if (status === 'Delivered' && !wasDelivered) existingJob.deliveredAt = new Date().toISOString();
+    logActivity('Updated job '+existingJob.id);
+  } else {
+    const newJob = {
+      id: 'JOB-' + Date.now().toString().slice(-6),
+      customer: customerName, phone,
+      product: document.getElementById('j-prod').value,
+      materials: newMaterials,
+      due: document.getElementById('j-due').value,
+      priority: document.getElementById('j-priority').value,
+      price, paid, paymentMethod: document.getElementById('j-payment').value,
+      status, assignedTo: document.getElementById('j-assigned').value,
+      internalNotes: document.getElementById('j-notes').value,
+      createdBy: currentUser.name,
+      createdAt: new Date().toISOString(),
+      deliveredAt: status === 'Delivered' ? new Date().toISOString() : null,
+      docCount: 0
+    };
+    db.jobs.push(newJob);
+    logActivity('Created job '+newJob.id+' for '+customerName);
+  }
+  bootstrap.Modal.getInstance(document.getElementById('jobModal')).hide();
+  e.target.reset(); saveData();
+  showToast('Job saved.', 'success');
+};
+async function deleteJob(id){
+  const j = db.jobs.find(x=>x.id===id);
+  if (!j) return;
+  if (j.status === 'Delivered'){ showToast('Delivered jobs are locked and cannot be deleted.', 'danger'); return; }
+  const ok = await confirmAction('Delete job '+j.id+' for '+j.customer+'? Reserved stock will be returned to inventory.');
+  if (!ok) return;
+  (j.materials||[]).forEach(m=>{ if(m.matInvId){ const inv = db.inventory.find(p=>p.id===m.matInvId); if(inv){ inv.stock += m.qty; logStockMovement(inv.id, m.qty, 'Job '+j.id+' deleted'); } } });
+  db.jobs = db.jobs.filter(x=>x.id!==id);
+  logActivity('Deleted job '+j.id);
+  saveData();
+  showToast('Job deleted.', 'success');
+}
+
+/* =========================================================
+   PRINTING (dynamic per-print-job stylesheet — thermal or A4)
+   ========================================================= */
+function printDocument(mode, html, containerClass){
+  const container = document.getElementById('receiptContainer');
+  container.className = containerClass;
+  container.innerHTML = html;
+  let styleEl = document.getElementById('dynamicPrintStyle');
+  if (!styleEl){ styleEl = document.createElement('style'); styleEl.id = 'dynamicPrintStyle'; document.head.appendChild(styleEl); }
+  if (mode === 'thermal'){
+    styleEl.textContent = '@page{size:80mm auto;margin:0;} @media print{ body *{visibility:hidden;} .receipt-print{display:block!important;visibility:visible;position:absolute;left:0;top:0;width:76mm;padding:3mm 2.5mm;font-family:"Courier New",monospace;color:#000;font-size:12px;line-height:1.4;} .receipt-print *{visibility:visible;} .receipt-print img{max-width:120px;} }';
+  } else {
+    styleEl.textContent = '@page{size:A4;margin:12mm;} @media print{ body *{visibility:hidden;} .quote-print{display:block!important;visibility:visible;position:absolute;left:0;top:0;width:100%;font-family:Inter,Arial,sans-serif;color:#000;font-size:13px;} .quote-print *{visibility:visible;} }';
+  }
+  window.print();
+}
+function buildReceiptHTML(type, data){
+  const logoImg = '<div class="text-center"><img src="'+LOGO_DATA_URI+'" alt="Logo" style="max-width:110px;"></div>';
+  const dash = '<div style="border-top:1px dashed #000;margin:6px 0;"></div>';
+  if (type === 'job'){
+    const balance = (data.price||0) - (data.paid||0);
+    const matLines = (data.materials||[]).map(m=>'<div class="d-flex justify-content-between"><span>'+m.name+'</span><span>x'+m.qty+'</span></div>').join('');
+    return logoImg+
+      '<div class="text-center fw-bold" style="font-size:14px;">MESI GENERAL TRADING</div>'+
+      '<div class="text-center" style="font-size:10px;">General Trading &amp; Printing Works</div>'+
+      '<div class="text-center fw-bold" style="font-size:12px;text-decoration:underline;margin-top:2px;">PRINT JOB RECEIPT</div>'+
+      dash+
+      '<div style="font-size:12px;">'+
+      '<div class="d-flex justify-content-between"><span>Job ID</span><span>'+data.id+'</span></div>'+
+      '<div class="d-flex justify-content-between"><span>Date</span><span>'+new Date().toLocaleDateString()+'</span></div>'+
+      '<div class="d-flex justify-content-between"><span>Customer</span><span class="text-uppercase">'+data.customer+'</span></div>'+
+      '</div>'+dash+
+      '<div style="font-size:12px;">'+
+      '<div>Product: '+data.product+'</div>'+
+      matLines+
+      '<div class="d-flex justify-content-between"><span>Priority</span><span>'+(data.priority||'Normal')+'</span></div>'+
+      '<div class="d-flex justify-content-between"><span>Status</span><span>'+data.status+'</span></div>'+
+      '<div class="d-flex justify-content-between fw-bold"><span>DUE DATE</span><span>'+data.due+'</span></div>'+
+      '</div>'+dash+
+      '<div style="font-size:12px;">'+
+      '<div class="d-flex justify-content-between"><span>Total Price</span><span>$'+(data.price||0).toFixed(2)+'</span></div>'+
+      '<div class="d-flex justify-content-between"><span>Amount Paid</span><span>$'+(data.paid||0).toFixed(2)+'</span></div>'+
+      '<div class="d-flex justify-content-between"><span>Payment</span><span>'+(data.paymentMethod||'Cash')+'</span></div>'+
+      '<div class="d-flex justify-content-between"><span>Served by</span><span>'+(data.createdBy||'-')+'</span></div>'+
+      '</div>'+dash+
+      '<div class="d-flex justify-content-between fw-bold" style="font-size:15px;"><span>BALANCE DUE</span><span>$'+balance.toFixed(2)+'</span></div>'+
+      dash+
+      '<div class="text-center fw-bold" style="font-size:11px;margin-top:6px;">Thank you for your business!</div>'+
+      '<div class="text-center" style="font-size:9px;">Powered by Mesi Pro</div>';
+  }
+  const itemsHtml = data.items.map(it=>'<div class="d-flex justify-content-between"><span>'+it.name+' x'+it.qty+'</span><span>$'+(it.price*it.qty).toFixed(2)+'</span></div>').join('');
+  return logoImg+
+    '<div class="text-center fw-bold" style="font-size:14px;">MESI GENERAL TRADING</div>'+
+    '<div class="text-center" style="font-size:10px;">General Trading &amp; Printing Works</div>'+
+    '<div class="text-center fw-bold" style="font-size:12px;text-decoration:underline;margin-top:2px;">SALES RECEIPT</div>'+
+    dash+
+    '<div style="font-size:12px;">'+
+    '<div class="d-flex justify-content-between"><span>Receipt</span><span>'+data.id+'</span></div>'+
+    '<div class="d-flex justify-content-between"><span>Date</span><span>'+data.date+'</span></div>'+
+    '<div class="d-flex justify-content-between"><span>Customer</span><span class="text-uppercase">'+data.customer+'</span></div>'+
+    '</div>'+dash+
+    '<div style="font-size:12px;">'+itemsHtml+'</div>'+dash+
+    '<div style="font-size:12px;">'+
+    '<div class="d-flex justify-content-between"><span>Subtotal</span><span>$'+data.subtotal.toFixed(2)+'</span></div>'+
+    '<div class="d-flex justify-content-between"><span>Discount</span><span>-$'+data.discount.toFixed(2)+'</span></div>'+
+    '<div class="d-flex justify-content-between"><span>VAT</span><span>$'+data.vat.toFixed(2)+'</span></div>'+
+    '<div class="d-flex justify-content-between"><span>Payment</span><span>'+data.paymentMethod+'</span></div>'+
+    '<div class="d-flex justify-content-between"><span>Served by</span><span>'+(data.createdBy||'-')+'</span></div>'+
+    '</div>'+dash+
+    '<div class="d-flex justify-content-between fw-bold" style="font-size:15px;"><span>TOTAL</span><span>$'+data.total.toFixed(2)+'</span></div>'+
+    dash+
+    '<div class="text-center fw-bold" style="font-size:11px;margin-top:6px;">Thank you for your business!</div>'+
+    '<div class="text-center" style="font-size:9px;">Powered by Mesi Pro</div>';
+}
+function printReceipt(type, data){ printDocument('thermal', buildReceiptHTML(type, data), 'receipt-print'); }
+function printJobReceipt(id){
+  const j = db.jobs.find(x=>x.id===id);
+  if (!j) return;
+  printReceipt('job', j);
+}
+function buildQuotationHTML(p){
+  const items = p.items || [];
+  const itemsRows = items.map(it=>'<tr><td style="padding:8px;border-bottom:1px solid #eee;">'+it.name+'</td><td style="padding:8px;border-bottom:1px solid #eee;text-align:right;">'+it.qty+'</td><td style="padding:8px;border-bottom:1px solid #eee;text-align:right;">$'+it.unitPrice.toFixed(2)+'</td><td style="padding:8px;border-bottom:1px solid #eee;text-align:right;">$'+(it.qty*it.unitPrice).toFixed(2)+'</td></tr>').join('');
+  const subtotal = items.reduce((s,it)=>s+it.qty*it.unitPrice,0);
+  const total = subtotal - (p.discount||0) + (p.vat||0);
+  return '<div style="max-width:190mm;margin:0 auto;padding:10mm;">'+
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #149a90;padding-bottom:10px;margin-bottom:20px;">'+
+      '<div><img src="'+LOGO_DATA_URI+'" style="height:46px;"><div style="font-weight:800;font-size:19px;margin-top:6px;">MESI GENERAL TRADING</div><div style="font-size:11px;color:#555;">General Trading &amp; Printing Works</div></div>'+
+      '<div style="text-align:right;"><div style="font-size:22px;font-weight:800;color:#149a90;">QUOTATION</div><div style="font-size:12px;">Ref: '+p.id+'</div><div style="font-size:12px;">Type: '+p.type+'</div><div style="font-size:12px;">Date: '+p.date+'</div><div style="font-size:12px;">Valid Until: '+(p.validityDate||'—')+'</div></div>'+
+    '</div>'+
+    '<div style="margin-bottom:16px;font-size:13px;"><strong>Client:</strong> '+p.company+(p.phone?' &middot; '+p.phone:'')+'<br><strong>Description:</strong> '+p.description+'</div>'+
+    '<table style="width:100%;border-collapse:collapse;margin-bottom:16px;">'+
+      '<thead><tr style="background:#f1f3f3;"><th style="text-align:left;padding:8px;">Item</th><th style="text-align:right;padding:8px;">Qty</th><th style="text-align:right;padding:8px;">Unit Price</th><th style="text-align:right;padding:8px;">Total</th></tr></thead>'+
+      '<tbody>'+itemsRows+'</tbody>'+
+    '</table>'+
+    '<div style="width:270px;margin-left:auto;font-size:13px;">'+
+      '<div style="display:flex;justify-content:space-between;padding:4px 0;"><span>Subtotal</span><span>$'+subtotal.toFixed(2)+'</span></div>'+
+      '<div style="display:flex;justify-content:space-between;padding:4px 0;"><span>Discount</span><span>-$'+(p.discount||0).toFixed(2)+'</span></div>'+
+      '<div style="display:flex;justify-content:space-between;padding:4px 0;"><span>VAT</span><span>$'+(p.vat||0).toFixed(2)+'</span></div>'+
+      '<div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid #000;font-weight:800;font-size:16px;"><span>TOTAL</span><span>$'+total.toFixed(2)+'</span></div>'+
+    '</div>'+
+    (p.notes ? '<div style="margin-top:20px;font-size:12px;"><strong>Notes:</strong> '+p.notes+'</div>' : '')+
+    '<div style="margin-top:50px;display:flex;justify-content:space-between;font-size:12px;"><div>_____________________<br>Authorized Signature</div><div>_____________________<br>Client Acceptance</div></div>'+
+  '</div>';
+}
+function printQuotation(id){
+  const p = db.proformas.find(x=>x.id===id);
+  if (!p) return;
+  printDocument('quote', buildQuotationHTML(p), 'quote-print');
+}
+
+/* =========================================================
+   FINANCIALS (shared by Dashboard + Reports)
+   ========================================================= */
+function computeFinancials(salesList, jobsList, expensesList){
+  const salesRevenue = salesList.reduce((s,x)=>s+x.total,0);
+  const salesGrossProfit = salesList.reduce((s,x)=>s+x.profit,0);
+  const deliveredJobs = jobsList.filter(j=>j.status==='Delivered');
+  const jobsRevenue = deliveredJobs.reduce((s,j)=>s+(j.price||0),0);
+  const jobsProfit = deliveredJobs.reduce((s,j)=>s+((j.price||0)-jobMaterialCost(j)),0);
+  const totalExpenses = expensesList.reduce((s,x)=>s+x.amount,0);
+  const totalRevenue = salesRevenue + jobsRevenue;
+  const grossProfit = salesGrossProfit + jobsProfit;
+  const netProfit = grossProfit - totalExpenses;
+  return { salesRevenue, jobsRevenue, totalRevenue, grossProfit, totalExpenses, netProfit, deliveredJobsCount: deliveredJobs.length };
+}
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+function renderDashboard(){
+  if (!currentUser) return;
+  document.getElementById('currentDate').textContent = new Date().toLocaleDateString(undefined,{weekday:'long', year:'numeric', month:'long', day:'numeric'});
+  document.getElementById('reorderCol').className = (currentUser.role==='admin') ? 'col-md-4' : 'col-md-12';
+
+  const todayStart = new Date(); todayStart.setHours(0,0,0,0);
+  const todaySales = db.sales.filter(s=>{ const d = new Date(s.dateISO||s.date); return !isNaN(d) && d>=todayStart; });
+  animateNumber(document.getElementById('stat-today-count'), todaySales.length, '', 0);
+  animateNumber(document.getElementById('stat-today-items'), todaySales.reduce((s,x)=>s+x.items.reduce((a,i)=>a+i.qty,0),0), '', 0);
+  animateNumber(document.getElementById('stat-active-jobs'), db.jobs.filter(j=>j.status!=='Delivered' && j.status!=='Cancelled').length, '', 0);
+  animateNumber(document.getElementById('stat-today-revenue'), todaySales.reduce((s,x)=>s+x.total,0), '$', 2);
+
+  const reorder = db.inventory.filter(p=>p.stock<=p.minStock);
+  document.getElementById('reorderList').innerHTML = reorder.length ? reorder.map(p=>'<div class="d-flex justify-content-between mb-2"><span>'+p.name+'</span><span class="badge badge-low">'+p.stock+' '+(p.unit||'pcs')+' left</span></div>').join('') : '<p class="text-muted small mb-0">All stock levels look healthy.</p>';
+
+  if (currentUser.role !== 'admin') return;
+
+  const fin = computeFinancials(db.sales, db.jobs, db.expenses);
+  animateNumber(document.getElementById('stat-revenue'), fin.totalRevenue, '$', 2);
+  animateNumber(document.getElementById('stat-profit'), fin.netProfit, '$', 2);
+  animateNumber(document.getElementById('stat-expenses'), fin.totalExpenses, '$', 2);
+  colorBySign(document.getElementById('stat-profit'), fin.netProfit);
+  initChart(fin.totalRevenue, fin.netProfit);
+
+  const ongoingEl = document.getElementById('dashOngoingProforma');
+  if (ongoingEl){
+    const ongoing = db.proformas.filter(p=>p.status!=='Completed').sort((a,b)=> new Date(a.dueDate||'2999-01-01') - new Date(b.dueDate||'2999-01-01'));
+    ongoingEl.innerHTML = ongoing.length ? ongoing.map(p=>{
+      const cd = p.dueDate ? formatCountdown(daysUntil(p.dueDate)) : {text:'No due date', cls:'text-muted'};
+      return '<div class="d-flex justify-content-between countdown-row"><span>'+p.company+' — '+p.description+'</span><span class="small '+cd.cls+'">'+cd.text+'</span></div>';
+    }).join('') : '<p class="text-muted small mb-0">No jobs currently in progress for clients.</p>';
+  }
+  const upEl = document.getElementById('dashUpcomingExpenses');
+  if (upEl){
+    const withDue = db.expenses.filter(e=>e.dueDate).sort((a,b)=> new Date(a.dueDate)-new Date(b.dueDate)).slice(0,5);
+    upEl.innerHTML = withDue.length ? withDue.map(e=>{
+      const cd = formatCountdown(daysUntil(e.dueDate));
+      return '<div class="d-flex justify-content-between countdown-row"><span>'+e.desc+'</span><span class="small '+cd.cls+'">'+cd.text+'</span></div>';
+    }).join('') : '<p class="text-muted small mb-0">Nothing due soon.</p>';
+  }
+  const balEl = document.getElementById('dashOutstandingBalances');
+  if (balEl){
+    const byCustomer = {};
+    db.jobs.filter(j=>j.status!=='Delivered' && j.status!=='Cancelled').forEach(j=>{
+      const bal = (j.price||0)-(j.paid||0);
+      if (bal>0) byCustomer[j.customer] = (byCustomer[j.customer]||0)+bal;
+    });
+    const rows = Object.entries(byCustomer).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    balEl.innerHTML = rows.length ? rows.map(([c,amt])=>'<div class="d-flex justify-content-between countdown-row"><span>'+c+'</span><span class="text-danger fw-bold">$'+amt.toFixed(2)+'</span></div>').join('') : '<p class="text-muted small mb-0">No outstanding balances.</p>';
+  }
+}
+function initChart(rev, netProf){
+  const canvas = document.getElementById('salesChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (salesChart) salesChart.destroy();
+  salesChart = new Chart(ctx, {
+    type:'bar',
+    data:{ labels:['Total Revenue','Net Profit'], datasets:[{ data:[rev, netProf>0?netProf:0], backgroundColor:['#149a90', netProf>=0?'#16a34a':'#e0332a'], borderRadius:8, maxBarThickness:80 }] },
+    options:{ maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ y:{ grid:{ color:'#eef0f4' }, beginAtZero:true }, x:{ grid:{ display:false } } } }
+  });
+}
+
+/* =========================================================
+   REPORTS
+   ========================================================= */
+function setReportTimeframe(tf){
+  reportTimeframe = tf;
+  document.querySelectorAll('.rep-tf-btn').forEach(b=>b.classList.toggle('active', b.dataset.tf===tf));
+  document.getElementById('rep-custom-range').classList.toggle('d-none', tf!=='custom');
+  renderReports();
+}
+function getDateRange(preset){
+  const now = new Date();
+  let from, to;
+  if (preset==='daily'){ from = new Date(now.getFullYear(),now.getMonth(),now.getDate()); to = new Date(from.getTime()+86400000); }
+  else if (preset==='weekly'){ const day = now.getDay(); from = new Date(now.getFullYear(),now.getMonth(),now.getDate()-day); to = new Date(from.getTime()+7*86400000); }
+  else if (preset==='monthly'){ from = new Date(now.getFullYear(),now.getMonth(),1); to = new Date(now.getFullYear(),now.getMonth()+1,1); }
+  else if (preset==='custom'){
+    const fromVal = document.getElementById('rep-from').value;
+    const toVal = document.getElementById('rep-to').value;
+    from = fromVal ? new Date(fromVal) : new Date(0);
+    to = toVal ? new Date(new Date(toVal).getTime()+86400000) : new Date(8640000000000000);
+  } else { from = new Date(0); to = new Date(8640000000000000); }
+  return { from, to };
+}
+function inRange(dateVal, from, to){
+  if (!dateVal) return false;
+  const d = new Date(dateVal);
+  if (isNaN(d.getTime())) return false;
+  return d>=from && d<to;
+}
+function renderReports(){
+  if (!currentUser || currentUser.role !== 'admin') return;
+  const { from, to } = getDateRange(reportTimeframe);
+  const sales = reportTimeframe==='all' ? db.sales : db.sales.filter(s=>inRange(s.dateISO||s.date, from, to));
+  const deliveredInRange = reportTimeframe==='all' ? db.jobs : db.jobs.filter(j=>j.status==='Delivered' && inRange(j.deliveredAt, from, to));
+  const expenses = reportTimeframe==='all' ? db.expenses : db.expenses.filter(e=>inRange(e.date, from, to));
+  const fin = computeFinancials(sales, deliveredInRange, expenses);
+  const margin = fin.totalRevenue>0 ? (fin.grossProfit/fin.totalRevenue*100) : 0;
+  const itemsSold = sales.reduce((s,x)=>s+x.items.reduce((a,i)=>a+i.qty,0),0);
+  const pendingJobs = db.jobs.filter(j=>j.status!=='Delivered' && j.status!=='Cancelled');
+  const pendingBal = pendingJobs.reduce((s,j)=>s+((j.price||0)-(j.paid||0)),0);
+
+  document.getElementById('rep-revenue').textContent = '$'+fin.totalRevenue.toFixed(2);
+  document.getElementById('rep-margin').textContent = margin.toFixed(1)+'%';
+  document.getElementById('rep-net').textContent = '$'+fin.netProfit.toFixed(2);
+  colorBySign(document.getElementById('rep-net'), fin.netProfit);
+  document.getElementById('rep-expenses-total').textContent = '$'+fin.totalExpenses.toFixed(2);
+  document.getElementById('rep-items').textContent = itemsSold;
+  document.getElementById('rep-jobs-delivered').textContent = fin.deliveredJobsCount;
+  document.getElementById('rep-pending-bal').textContent = '$'+pendingBal.toFixed(2);
+  document.getElementById('rep-pending-val').textContent = pendingJobs.length+' open job(s) — all time';
+  document.getElementById('rep-net-income').textContent = '$'+fin.netProfit.toFixed(2);
+  colorBySign(document.getElementById('rep-net-income'), fin.netProfit);
+
+  const productTotals = {};
+  sales.forEach(s=>s.items.forEach(i=>{ productTotals[i.name]=(productTotals[i.name]||0)+i.qty; }));
+  const topItems = Object.entries(productTotals).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  document.getElementById('rep-top-items').innerHTML = topItems.length ? topItems.map(([n,q])=>'<tr><td>'+n+'</td><td>'+q+'</td></tr>').join('') : '<tr><td colspan="2" class="empty-state">No sales in this period.</td></tr>';
+
+  const expByCat = {};
+  expenses.forEach(e=>{ expByCat[e.cat]=(expByCat[e.cat]||0)+e.amount; });
+  const catRows = Object.entries(expByCat).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('rep-exp-breakdown').innerHTML = catRows.length ? catRows.map(([c,amt])=>'<tr><td>'+c+'</td><td>$'+amt.toFixed(2)+'</td></tr>').join('') : '<tr><td colspan="2" class="empty-state">No expenses in this period.</td></tr>';
+
+  const lowStock = db.inventory.filter(p=>p.stock<=p.minStock).sort((a,b)=>a.stock-b.stock);
+  document.getElementById('rep-low-stock').innerHTML = lowStock.length ? lowStock.map(p=>'<tr><td>'+p.name+'</td><td class="text-danger">'+p.stock+' '+(p.unit||'pcs')+'</td></tr>').join('') : '<tr><td colspan="2" class="empty-state">Nothing low on stock.</td></tr>';
+
+  const proformasInRange = reportTimeframe==='all' ? db.proformas : db.proformas.filter(p=>inRange(p.date, from, to));
+  const pfGross = proformasInRange.reduce((s,p)=>s+proformaTotal(p),0);
+  const pfExpense = proformasInRange.reduce((s,p)=>s+(parseFloat(p.cost)||0),0);
+  const pfProfit = pfGross - pfExpense;
+  const pfMargin = pfGross>0 ? (pfProfit/pfGross*100) : 0;
+  document.getElementById('rep-pf-gross').textContent = '$'+pfGross.toFixed(2);
+  document.getElementById('rep-pf-expense').textContent = '$'+pfExpense.toFixed(2);
+  document.getElementById('rep-pf-profit').textContent = '$'+pfProfit.toFixed(2);
+  colorBySign(document.getElementById('rep-pf-profit'), pfProfit);
+  document.getElementById('rep-pf-margin').textContent = pfMargin.toFixed(1)+'%';
+
+  renderJobAnalysisOptions();
+}
+function renderJobAnalysisOptions(){
+  const sel = document.getElementById('rep-job-select');
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">-- Select a job to analyze --</option>';
+  db.jobs.slice().reverse().forEach(j=>{ sel.innerHTML += '<option value="'+j.id+'">'+j.id+' — '+j.customer+' — '+j.product+'</option>'; });
+  if (prev) sel.value = prev;
+}
+function showJobAnalysis(){
+  const id = document.getElementById('rep-job-select').value;
+  const box = document.getElementById('rep-job-detail');
+  if (!id){ box.innerHTML = ''; return; }
+  const j = db.jobs.find(x=>x.id===id);
+  if (!j) return;
+  const cost = jobMaterialCost(j);
+  const profit = (j.price||0)-cost;
+  const balance = (j.price||0)-(j.paid||0);
+  box.innerHTML = '<div class="row g-2 small border-top pt-2">'+
+    '<div class="col-md-3"><strong>Status:</strong> '+j.status+'</div>'+
+    '<div class="col-md-3"><strong>Priority:</strong> '+(j.priority||'Normal')+'</div>'+
+    '<div class="col-md-3"><strong>Price:</strong> $'+(j.price||0).toFixed(2)+'</div>'+
+    '<div class="col-md-3"><strong>Material Cost:</strong> $'+cost.toFixed(2)+'</div>'+
+    '<div class="col-md-3"><strong>Est. Profit:</strong> $'+profit.toFixed(2)+'</div>'+
+    '<div class="col-md-3"><strong>Paid:</strong> $'+(j.paid||0).toFixed(2)+'</div>'+
+    '<div class="col-md-3"><strong>Balance:</strong> $'+balance.toFixed(2)+'</div>'+
+    '<div class="col-md-3"><strong>Assigned:</strong> '+(j.assignedTo||'—')+'</div>'+
+    '<div class="col-md-3"><strong>Due:</strong> '+j.due+'</div>'+
+    '<div class="col-md-3"><strong>Delivered:</strong> '+(j.deliveredAt?new Date(j.deliveredAt).toLocaleDateString():'—')+'</div>'+
+    (j.internalNotes ? '<div class="col-12"><strong>Notes:</strong> '+j.internalNotes+'</div>' : '')+
+    '</div>';
+}
+
+/* =========================================================
+   PROFORMA — itemized, printable quote, document management, conversions
+   ========================================================= */
+function addProformaItemRow(name, qty, price){
+  addLineItemRow('proformaItemsList', 'matSuggestions', name, qty, '<div class="col-2"><input type="number" class="form-control li-price" min="0" step="0.01" value="'+(price!==undefined&&price!==null?price:'')+'" placeholder="Unit $"></div>');
+}
+function updateProformaTotalPreview(){
+  const items = collectLineItems('proformaItemsList', true);
+  const subtotal = items.reduce((s,it)=>s+it.qty*it.unitPrice,0);
+  const discount = parseFloat(document.getElementById('pf-discount').value)||0;
+  const vat = parseFloat(document.getElementById('pf-vat').value)||0;
+  document.getElementById('pf-total-preview').textContent = '$'+(subtotal-discount+vat).toFixed(2);
+}
+document.getElementById('proformaItemsList').addEventListener('input', (e)=>{
+  if (e.target.classList.contains('li-name')){
+    const row = e.target.closest('.line-item-row');
+    const match = db.inventory.find(p=>p.name.toLowerCase()===e.target.value.trim().toLowerCase());
+    if (match){ const priceInput = row.querySelector('.li-price'); if (priceInput && !priceInput.value) priceInput.value = match.price; }
+  }
+  updateProformaTotalPreview();
+});
+document.getElementById('pf-discount').addEventListener('input', updateProformaTotalPreview);
+document.getElementById('pf-vat').addEventListener('input', updateProformaTotalPreview);
+
+function proformaTotal(p){
+  const subtotal = (p.items||[]).reduce((s,it)=>s+it.qty*it.unitPrice,0);
+  return subtotal - (p.discount||0) + (p.vat||0);
+}
+function renderProforma(){
+  if (!currentUser || currentUser.role !== 'admin') return;
+  const byCompany = {};
+  db.proformas.forEach(p=>{ byCompany[p.company] = (byCompany[p.company]||0) + proformaTotal(p); });
+  const companies = Object.entries(byCompany).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('proformaCompanySummary').innerHTML = companies.length ? companies.map(([c,amt])=>'<div class="col-md-3"><div class="card stat-card p-2"><small>'+c+'</small><h5 class="mb-0">$'+amt.toFixed(2)+'</h5></div></div>').join('') : '<p class="text-muted small mb-0">No proforma records yet.</p>';
+
+  const body = document.getElementById('proformaBody');
+  body.innerHTML = '';
+  if (!db.proformas.length){ body.innerHTML = '<tr><td colspan="7" class="empty-state">No proforma records yet. Create one to start tracking client jobs.</td></tr>'; return; }
+  db.proformas.slice().reverse().forEach(p=>{
+    const total = proformaTotal(p);
+    const profit = total - (parseFloat(p.cost)||0);
+    const cd = p.dueDate ? formatCountdown(daysUntil(p.dueDate)) : null;
+    body.innerHTML += '<tr><td><strong>'+p.company+'</strong>'+(p.linkedJobId?' <span class="badge bg-light text-dark border">'+p.linkedJobId+'</span>':'')+'</td>'+
+      '<td><span class="badge bg-light text-dark border">'+p.type+'</span></td>'+
+      '<td>$'+total.toFixed(2)+'<br><small class="'+(profit>=0?'text-success':'text-danger')+'">Profit: $'+profit.toFixed(2)+'</small></td>'+
+      '<td>'+(p.status==='Completed' ? '<span class="badge badge-ok">Completed</span>' : '<span class="badge bg-light text-dark border">Ongoing</span>')+'</td>'+
+      '<td>'+(p.dueDate || '—')+(cd?'<br><small class="'+cd.cls+'">'+cd.text+'</small>':'')+'</td>'+
+      '<td><span class="badge bg-light text-dark border">'+(p.docCount||0)+' file(s)</span></td>'+
+      '<td><div class="d-flex flex-wrap gap-1">'+
+      '<button class="btn btn-sm btn-outline-secondary" onclick="openProformaModal(\''+p.id+'\')">Edit</button>'+
+      '<button class="btn btn-sm btn-outline-info" onclick="openDocs(\'proforma\',\''+p.id+'\',\''+p.company+'\')">Docs</button>'+
+      '<button class="btn btn-sm btn-outline-primary" onclick="printQuotation(\''+p.id+'\')">Quote</button>'+
+      '<div class="btn-group"><button class="btn btn-sm btn-outline-success dropdown-toggle" data-bs-toggle="dropdown">Convert</button>'+
+      '<ul class="dropdown-menu"><li><a class="dropdown-item" href="#" onclick="event.preventDefault(); convertProformaToSale(\''+p.id+'\')">To POS Sale</a></li>'+
+      '<li><a class="dropdown-item" href="#" onclick="event.preventDefault(); convertProformaToJob(\''+p.id+'\')">To Print Job</a></li></ul></div>'+
+      '<button class="btn btn-sm btn-outline-danger" onclick="deleteProforma(\''+p.id+'\')">Delete</button>'+
+      '</div></td></tr>';
+  });
+}
+document.getElementById('proformaModal').addEventListener('show.bs.modal', ()=>{
+  const dl = document.getElementById('matSuggestions');
+  dl.innerHTML = '';
+  db.inventory.forEach(p=>{ dl.innerHTML += '<option value="'+p.name+'">'; });
+  refreshCustomerSuggestions();
+  const sel = document.getElementById('pf-job');
+  sel.innerHTML = '<option value="">-- Not linked to a job --</option>';
+  db.jobs.forEach(j=>{ sel.innerHTML += '<option value="'+j.id+'">'+j.id+' — '+j.customer+' — '+j.product+'</option>'; });
+  document.getElementById('proformaItemsList').innerHTML = '';
+  const id = document.getElementById('pf-id').value;
+  if (id){
+    const p = db.proformas.find(x=>x.id===id);
+    if (p){
+      if (p.linkedJobId) sel.value = p.linkedJobId;
+      (p.items||[]).forEach(it=>{ addProformaItemRow(it.name, it.qty, it.unitPrice); });
+      if (!(p.items||[]).length) addProformaItemRow();
+    }
+  } else {
+    addProformaItemRow();
+  }
+  updateProformaTotalPreview();
+});
+document.getElementById('pf-job').addEventListener('change', ()=>{
+  const jobId = document.getElementById('pf-job').value;
+  if (!jobId) return;
+  const j = db.jobs.find(x=>x.id===jobId);
+  if (!j) return;
+  if (!document.getElementById('pf-company').value) document.getElementById('pf-company').value = j.customer;
+  if (!document.getElementById('pf-desc').value) document.getElementById('pf-desc').value = j.product;
+});
+function openProformaModal(id){
+  const form = document.getElementById('proformaForm');
+  form.reset();
+  document.getElementById('pf-id').value = '';
+  document.getElementById('proformaModalLabel').textContent = 'New Proforma';
+  document.getElementById('pf-status').value = 'Ongoing';
+  document.getElementById('pf-type').value = 'Printing Service';
+  if (id){
+    const p = db.proformas.find(x=>x.id===id);
+    if (!p) return;
+    document.getElementById('pf-id').value = p.id;
+    document.getElementById('pf-type').value = p.type || 'Printing Service';
+    document.getElementById('pf-company').value = p.company;
+    document.getElementById('pf-phone').value = p.phone || '';
+    document.getElementById('pf-desc').value = p.description;
+    document.getElementById('pf-discount').value = p.discount || 0;
+    document.getElementById('pf-vat').value = p.vat || 0;
+    document.getElementById('pf-cost').value = p.cost || 0;
+    document.getElementById('pf-date').value = p.date;
+    document.getElementById('pf-validity').value = p.validityDate || '';
+    document.getElementById('pf-due').value = p.dueDate || '';
+    document.getElementById('pf-status').value = p.status || 'Ongoing';
+    document.getElementById('pf-notes').value = p.notes || '';
+    document.getElementById('proformaModalLabel').textContent = 'Edit Proforma';
+  } else {
+    document.getElementById('pf-date').value = new Date().toISOString().slice(0,10);
+  }
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('proformaModal')).show();
+}
+document.getElementById('proformaForm').onsubmit = (e)=>{
+  e.preventDefault();
+  const id = document.getElementById('pf-id').value;
+  const company = document.getElementById('pf-company').value.trim();
+  if (!company) return showToast('Company / client name is required.', 'danger');
+  const items = collectLineItems('proformaItemsList', true);
+  if (!items.length) return showToast('Add at least one item.', 'danger');
+  const phone = document.getElementById('pf-phone').value.trim();
+  findOrCreateCustomer(company, phone);
+  const fields = {
+    type: document.getElementById('pf-type').value,
+    company, phone,
+    linkedJobId: document.getElementById('pf-job').value || null,
+    description: document.getElementById('pf-desc').value,
+    items,
+    discount: parseFloat(document.getElementById('pf-discount').value)||0,
+    vat: parseFloat(document.getElementById('pf-vat').value)||0,
+    cost: parseFloat(document.getElementById('pf-cost').value)||0,
+    date: document.getElementById('pf-date').value,
+    validityDate: document.getElementById('pf-validity').value || null,
+    dueDate: document.getElementById('pf-due').value || null,
+    status: document.getElementById('pf-status').value,
+    notes: document.getElementById('pf-notes').value
+  };
+  if (id){ const p = db.proformas.find(x=>x.id===id); if (!p) return; Object.assign(p, fields); logActivity('Updated proforma for '+company); }
+  else { db.proformas.push(Object.assign({ id: genId(), docCount:0, createdBy: currentUser.name }, fields)); logActivity('Created proforma for '+company); }
+  bootstrap.Modal.getInstance(document.getElementById('proformaModal')).hide();
+  e.target.reset(); saveData();
+  showToast('Proforma saved.', 'success');
+};
+async function deleteProforma(id){
+  const p = db.proformas.find(x=>x.id===id);
+  if (!p) return;
+  const ok = await confirmAction('Delete this proforma record for '+p.company+'? Attached documents will also be removed.');
+  if (!ok) return;
+  try{ const docs = await listDocuments(id); for (const d of docs){ await deleteDocument(d.id); } } catch(err){ /* ignore */ }
+  db.proformas = db.proformas.filter(x=>x.id!==id);
+  logActivity('Deleted proforma for '+p.company);
+  saveData();
+  showToast('Proforma deleted.', 'success');
+}
+function convertProformaToSale(id){
+  const p = db.proformas.find(x=>x.id===id);
+  if (!p) return;
+  cart = (p.items||[]).map(it=>{
+    const inv = db.inventory.find(x=>x.name.toLowerCase()===it.name.toLowerCase());
+    return { invId: inv?inv.id:null, name: it.name, price: it.unitPrice, cost: inv?inv.cost:0, qty: it.qty };
+  });
+  document.getElementById('posCustomer').value = p.company;
+  document.getElementById('posCustomerPhone').value = p.phone || '';
+  document.getElementById('cartDiscount').value = p.discount || 0;
+  document.getElementById('cartVat').checked = (p.vat||0) > 0;
+  renderCart();
+  const link = document.querySelector('#mainTabs .nav-link[data-tab="pos"]');
+  if (link) bootstrap.Tab.getOrCreateInstance(link).show();
+  if (window.innerWidth < 768) toggleSidebar(true);
+  showToast('Proforma items loaded into POS — review and complete the sale.', 'info');
+}
+function convertProformaToJob(id){
+  const p = db.proformas.find(x=>x.id===id);
+  if (!p) return;
+  openJobModal();
+  document.getElementById('j-cust').value = p.company;
+  document.getElementById('j-phone').value = p.phone || '';
+  document.getElementById('j-prod').value = p.description;
+  document.getElementById('j-price').value = proformaTotal(p).toFixed(2);
+  document.getElementById('jobMaterialsList').innerHTML = '';
+  (p.items||[]).forEach(it=>{ addLineItemRow('jobMaterialsList','matSuggestions', it.name, it.qty); });
+  if (!(p.items||[]).length) addLineItemRow('jobMaterialsList','matSuggestions');
+  showToast('Proforma details loaded into a new job — review and save.', 'info');
+}
+
+/* ---- shared document storage (IndexedDB) for Jobs + Proforma ---- */
+let idbInstance = null;
+function openDocsDB(){
+  return new Promise((resolve, reject)=>{
+    if (idbInstance) return resolve(idbInstance);
+    const req = indexedDB.open('mesiProDocs', 1);
+    req.onupgradeneeded = (e)=>{
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('documents')){
+        const store = d.createObjectStore('documents', { keyPath:'id' });
+        store.createIndex('ownerId','ownerId',{ unique:false });
+      }
+    };
+    req.onsuccess = (e)=>{ idbInstance = e.target.result; resolve(idbInstance); };
+    req.onerror = (e)=> reject(e);
+  });
+}
+function fileToBase64(file){
+  return new Promise((resolve,reject)=>{ const r = new FileReader(); r.onload = ()=>resolve(r.result); r.onerror = reject; r.readAsDataURL(file); });
+}
+async function saveDocument(ownerId, file, category){
+  const b64 = await fileToBase64(file);
+  const idb = await openDocsDB();
+  return new Promise((resolve,reject)=>{
+    const tx = idb.transaction('documents','readwrite');
+    const rec = { id: genId(), ownerId, name:file.name, type:file.type, size:file.size, category:category||'Other', data:b64, uploadedAt:new Date().toISOString() };
+    tx.objectStore('documents').put(rec);
+    tx.oncomplete = ()=>resolve(rec);
+    tx.onerror = (e)=>reject(e);
+  });
+}
+async function listDocuments(ownerId){
+  const idb = await openDocsDB();
+  return new Promise((resolve,reject)=>{
+    const tx = idb.transaction('documents','readonly');
+    const idx = tx.objectStore('documents').index('ownerId');
+    const req = idx.getAll(IDBKeyRange.only(ownerId));
+    req.onsuccess = ()=>resolve(req.result);
+    req.onerror = (e)=>reject(e);
+  });
+}
+async function deleteDocument(id){
+  const idb = await openDocsDB();
+  return new Promise((resolve,reject)=>{
+    const tx = idb.transaction('documents','readwrite');
+    tx.objectStore('documents').delete(id);
+    tx.oncomplete = ()=>resolve();
+    tx.onerror = (e)=>reject(e);
+  });
+}
+function bumpDocCount(ownerType, ownerId, delta){
+  const list = ownerType==='job' ? db.jobs : db.proformas;
+  const rec = list.find(x=>x.id===ownerId);
+  if (rec) rec.docCount = Math.max((rec.docCount||0)+delta, 0);
+}
+function fileIcon(type){
+  if (!type) return '&#128196;';
+  if (type.indexOf('pdf')>-1) return '&#128213;';
+  if (type.indexOf('image/')===0) return '&#128247;';
+  if (type.indexOf('word')>-1 || type.indexOf('document')>-1) return '&#128221;';
+  if (type.indexOf('sheet')>-1 || type.indexOf('excel')>-1) return '&#128202;';
+  return '&#128196;';
+}
+async function openDocs(ownerType, ownerId, label){
+  document.getElementById('docs-owner-id').value = ownerId;
+  document.getElementById('docs-owner-type').value = ownerType;
+  document.getElementById('docsModalLabel').textContent = 'Documents — ' + label;
+  await refreshDocsList(ownerId);
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('docsModal')).show();
+}
+async function refreshDocsList(ownerId){
+  const listEl = document.getElementById('docsList');
+  listEl.innerHTML = '<p class="text-muted small">Loading...</p>';
+  const ownerType = document.getElementById('docs-owner-type').value;
+  try{
+    const docs = await listDocuments(ownerId);
+    if (!docs.length){ listEl.innerHTML = '<p class="text-muted small mb-0">No documents uploaded yet.</p>'; return; }
+    listEl.innerHTML = '<div class="row g-2">'+docs.map(d=>{
+      const isImage = (d.type||'').indexOf('image/')===0;
+      const thumb = isImage ? '<img src="'+d.data+'" style="width:100%;height:90px;object-fit:cover;border-radius:8px 8px 0 0;">' : '<div style="height:90px;display:flex;align-items:center;justify-content:center;background:var(--paper);border-radius:8px 8px 0 0;font-size:28px;">'+fileIcon(d.type)+'</div>';
+      return '<div class="col-6 col-md-4"><div class="border rounded overflow-hidden h-100">'+thumb+
+        '<div class="p-2"><div class="small text-truncate" title="'+d.name+'"><strong>'+d.name+'</strong></div>'+
+        '<div class="d-flex justify-content-between align-items-center mt-1"><span class="badge bg-light text-dark border">'+(d.category||'Other')+'</span><span class="text-muted small">'+(Math.round(d.size/1024))+'KB</span></div>'+
+        '<div class="d-flex gap-1 mt-2"><a class="btn btn-sm btn-outline-secondary flex-fill" href="'+d.data+'" download="'+d.name+'">Get</a>'+
+        '<button class="btn btn-sm btn-outline-danger flex-fill" onclick="removeDoc(\''+d.id+'\',\''+ownerId+'\',\''+ownerType+'\')">Del</button></div></div></div></div>';
+    }).join('')+'</div>';
+  } catch(err){ listEl.innerHTML = '<p class="text-danger small">Could not load documents.</p>'; }
+}
+async function uploadDoc(){
+  const ownerId = document.getElementById('docs-owner-id').value;
+  const ownerType = document.getElementById('docs-owner-type').value;
+  const category = document.getElementById('docs-category').value;
+  const fileInput = document.getElementById('docs-file');
+  const file = fileInput.files[0];
+  if (!file) return showToast('Choose a file first.', 'danger');
+  if (file.size > 8*1024*1024) return showToast('File is too large (max 8MB).', 'danger');
+  try{
+    await saveDocument(ownerId, file, category);
+    bumpDocCount(ownerType, ownerId, 1);
+    fileInput.value = '';
+    await refreshDocsList(ownerId);
+    saveData();
+    showToast('Document uploaded.', 'success');
+  } catch(err){ showToast('Could not save that file.', 'danger'); }
+}
+async function removeDoc(docId, ownerId, ownerType){
+  const ok = await confirmAction('Delete this document?');
+  if (!ok) return;
+  try{ await deleteDocument(docId); } catch(err){ /* ignore */ }
+  bumpDocCount(ownerType, ownerId, -1);
+  await refreshDocsList(ownerId);
+  saveData();
+  showToast('Document removed.', 'success');
+}
+
+/* =========================================================
+   EXPORTS / BACKUP
+   ========================================================= */
+function exportCSV(type){
+  let csv = '';
+  if (type==='sales'){ csv='Receipt,Date,Customer,Total,Profit,Cashier\n'; db.sales.forEach(s=>csv+=s.id+',"'+s.date+'",'+s.customer+','+s.total+','+s.profit+','+(s.createdBy||'')+'\n'); }
+  else if (type==='expenses'){ csv='Date,Category,Description,Amount,DueDate,Recurrence,LoggedBy\n'; db.expenses.forEach(e=>csv+=e.date+','+e.cat+',"'+e.desc+'",'+e.amount+','+(e.dueDate||'')+','+(e.recurrence||'none')+','+(e.createdBy||'')+'\n'); }
+  else if (type==='inventory'){ csv='Name,Category,Cost,Price,Stock,Unit\n'; db.inventory.forEach(p=>csv+='"'+p.name+'",'+p.cat+','+p.cost+','+p.price+','+p.stock+','+(p.unit||'pcs')+'\n'); }
+  else if (type==='jobs'){ csv='JobID,Customer,Product,Materials,Price,Paid,DueDate,Priority,Status,AssignedTo,CreatedBy\n'; db.jobs.forEach(j=>{ const matStr=(j.materials||[]).map(m=>m.name+' x'+m.qty).join('; '); csv+=j.id+',"'+j.customer+'","'+j.product+'","'+matStr+'",'+(j.price||0)+','+(j.paid||0)+','+j.due+','+(j.priority||'Normal')+','+j.status+','+(j.assignedTo||'')+','+(j.createdBy||'')+'\n'; }); }
+  else if (type==='printing'){ csv='JobID,Customer,Product,Price,Status,DeliveredAt\n'; db.jobs.filter(j=>j.status==='Delivered').forEach(j=>csv+=j.id+',"'+j.customer+'","'+j.product+'",'+(j.price||0)+','+j.status+','+(j.deliveredAt||'')+'\n'); }
+  downloadFile('mesi_'+type+'_report.csv', csv, 'text/csv');
+}
+function exportBackupJSON(){
+  const backup = Object.assign({}, db, { exportedAt: new Date().toISOString(), version:'mesi_pro_v9' });
+  downloadFile('mesi_pro_backup.json', JSON.stringify(backup, null, 2), 'application/json');
+}
+function importBackupJSON(){
+  const file = document.getElementById('importFile').files[0];
+  if (!file) return showToast('Select a JSON file first.', 'danger');
+  const reader = new FileReader();
+  reader.onload = (e)=>{
+    try{
+      const imported = JSON.parse(e.target.result);
+      if (!imported.inventory || !imported.sales) return showToast('That file does not look like a valid Mesi Pro backup.', 'danger');
+      db.inventory = imported.inventory || [];
+      db.sales = imported.sales || [];
+      db.jobs = imported.jobs || [];
+      db.expenses = imported.expenses || [];
+      db.proformas = imported.proformas || [];
+      db.settings = imported.settings || { staffTabs: DEFAULT_STAFF_TABS.slice() };
+      db.customers = imported.customers || [];
+      db.activityLog = imported.activityLog || [];
+      if (imported.users && imported.users.length) db.users = imported.users;
+      migrateLegacyIds();
+      persist();
+      showToast('Backup restored. Please sign in again.', 'success');
+      setTimeout(()=>{ sessionStorage.removeItem('mesi_session'); location.reload(); }, 1200);
+    } catch(err){ showToast('Could not read that file. Is it a valid backup?', 'danger'); }
+  };
+  reader.readAsText(file);
+}
+function clearData(){
+  confirmAction('Wipe ALL data permanently? This includes inventory, sales, jobs, expenses, proforma records, customers and every team account. This cannot be undone.').then(ok=>{
+    if (!ok) return;
+    Object.values(LS_KEYS).forEach(k=>localStorage.removeItem(k));
+    sessionStorage.removeItem('mesi_session');
+    location.reload();
+  });
+}
+
+/* =========================================================
+   ALERTS / NOTIFICATION CENTER
+   ========================================================= */
+function getAlerts(){
+  const alerts = [];
+  db.inventory.filter(p=>p.stock<=p.minStock).forEach(p=>alerts.push({ text: p.name+' is low on stock ('+p.stock+' '+(p.unit||'pcs')+' left)', level:'danger' }));
+  db.jobs.filter(j=>j.status!=='Delivered' && j.status!=='Cancelled' && j.due && daysUntil(j.due)<0).forEach(j=>alerts.push({ text: 'Job '+j.id+' for '+j.customer+' is overdue', level:'danger' }));
+  db.expenses.filter(e=>e.dueDate && daysUntil(e.dueDate)<=3).forEach(e=>{
+    const d = daysUntil(e.dueDate);
+    alerts.push({ text: e.desc+' — '+formatCountdown(d).text, level: d<0 ? 'danger' : 'warning' });
+  });
+  return alerts;
+}
+function updateAlertBadge(){
+  if (!currentUser || currentUser.role!=='admin') return;
+  const count = getAlerts().length;
+  const badge = document.getElementById('alertBadge');
+  if (!badge) return;
+  badge.textContent = count;
+  badge.classList.toggle('d-none', count===0);
+}
+function openAlertsModal(){
+  const alerts = getAlerts();
+  const list = document.getElementById('alertsList');
+  list.innerHTML = alerts.length ? alerts.map(a=>'<div class="d-flex align-items-center gap-2 countdown-row"><span class="badge '+(a.level==='danger'?'badge-low':'bg-warning-subtle text-warning-emphasis border')+'">&nbsp;</span><span class="small">'+a.text+'</span></div>').join('') : '<p class="text-muted small mb-0">All clear — nothing needs attention.</p>';
+  bootstrap.Modal.getOrCreateInstance(document.getElementById('alertsModal')).show();
+}
+
+/* =========================================================
+   POS PRODUCT GRID
+   ========================================================= */
+let posActiveCategory = 'All';
+function renderPOSGrid(){
+  const catsEl = document.getElementById('posCategoryFilters');
+  if (!catsEl) return;
+  const cats = ['All', ...new Set(db.inventory.map(p=>p.cat))];
+  if (!cats.includes(posActiveCategory)) posActiveCategory = 'All';
+  catsEl.innerHTML = cats.map(c=>'<button type="button" class="btn btn-sm '+(posActiveCategory===c?'btn-primary':'btn-outline-secondary')+'" onclick="setPOSCategory('+JSON.stringify(c)+')">'+c+'</button>').join('');
+  const gridEl = document.getElementById('posProductGrid');
+  const items = db.inventory.filter(p=> (posActiveCategory==='All'||p.cat===posActiveCategory) && p.stock>0);
+  gridEl.innerHTML = items.length ? items.map(p=>'<div class="col-6 col-md-4 col-lg-3"><button type="button" class="btn pos-prod-card w-100 h-100 text-start p-2" onclick="quickAddToCart('+JSON.stringify(p.id)+')">'+
+    '<div class="fw-bold small text-truncate">'+p.name+'</div><div class="text-muted small">$'+p.price.toFixed(2)+'</div>'+
+    '<div class="badge '+(p.stock<=p.minStock?'badge-low':'badge-ok')+' mt-1">'+p.stock+' '+(p.unit||'pcs')+'</div></button></div>').join('') : '<p class="text-muted small">No products in this category.</p>';
+}
+function setPOSCategory(cat){ posActiveCategory = cat; renderPOSGrid(); }
+function quickAddToCart(id){
+  const item = db.inventory.find(p=>p.id===id);
+  if (!item) return;
+  if (item.stock<1) return showToast('Out of stock.', 'danger');
+  const existing = cart.find(c=>c.invId===id);
+  if (existing){ if (existing.qty+1>item.stock) return showToast('Exceeds available stock!', 'danger'); existing.qty += 1; }
+  else { cart.push({ invId:item.id, name:item.name, price:item.price, cost:item.cost, qty:1 }); }
+  renderCart();
+}
+
+/* =========================================================
+   CATEGORY COLOR HELPER
+   ========================================================= */
+function categoryColor(cat){
+  const colors = ['#149a90','#e0a52c','#4c5fd5','#16a34a','#e0332a','#8855dd','#0e9aa7','#c2410c'];
+  let hash = 0;
+  for (let i=0;i<(cat||'').length;i++) hash = cat.charCodeAt(i) + ((hash<<5)-hash);
+  return colors[Math.abs(hash) % colors.length];
+}
+
+/* =========================================================
+   CUSTOMER LOOKUP (Reports)
+   ========================================================= */
+function showCustomerProfile(){
+  const name = document.getElementById('rep-customer-select').value.trim();
+  const box = document.getElementById('rep-customer-detail');
+  if (!name){ box.innerHTML=''; return; }
+  const cust = db.customers.find(c=>c.name.toLowerCase()===name.toLowerCase());
+  const sales = db.sales.filter(s=>s.customer.toLowerCase()===name.toLowerCase());
+  const jobs = db.jobs.filter(j=>j.customer.toLowerCase()===name.toLowerCase());
+  if (!cust && !sales.length && !jobs.length){ box.innerHTML = '<p class="text-muted small mb-0">No record for this name yet.</p>'; return; }
+  const totalSpent = sales.reduce((s,x)=>s+x.total,0);
+  const jobRevenue = jobs.filter(j=>j.status==='Delivered').reduce((s,j)=>s+(j.price||0),0);
+  const outstanding = jobs.filter(j=>j.status!=='Delivered'&&j.status!=='Cancelled').reduce((s,j)=>s+((j.price||0)-(j.paid||0)),0);
+  box.innerHTML = '<div class="row g-2 small border-top pt-2">'+
+    '<div class="col-md-3"><strong>Phone:</strong> '+(cust?(cust.phone||'—'):'—')+'</div>'+
+    '<div class="col-md-3"><strong>Total Spent (Sales):</strong> $'+totalSpent.toFixed(2)+'</div>'+
+    '<div class="col-md-3"><strong>Job Revenue:</strong> $'+jobRevenue.toFixed(2)+'</div>'+
+    '<div class="col-md-3 '+(outstanding>0?'text-danger fw-bold':'')+'"><strong>Outstanding:</strong> $'+outstanding.toFixed(2)+'</div>'+
+    '<div class="col-12"><strong>Sales:</strong> '+sales.length+' &middot; <strong>Jobs:</strong> '+jobs.length+'</div>'+
+    '</div>';
+}
+
+/* =========================================================
+   GLOBAL REFRESH
+   ========================================================= */
+<script type="module">
+  // 1. Import Firebase
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+  import { getDatabase, ref, set, push, get, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js"; 
+
+  // 2. Paste your Firebase Keys here
+  const firebaseConfig = {
+  apiKey: "AIzaSyC3DoMZn7V1VKcsD31NDRkUmAlrsi704Ic",
+  authDomain: "mesi-general-trading.firebaseapp.com",
+  databaseURL: "https://mesi-general-trading-default-rtdb.firebaseio.com",
+  projectId: "mesi-general-trading",
+  storageBucket: "mesi-general-trading.firebasestorage.app",
+  messagingSenderId: "991466592345",
+  appId: "1:991466592345:web:b395329e904a1ee0627948",
+  measurementId: "G-Y7HDQ7QMVJ"
+  };
+
+  // 3. Initialize
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // 4. Replace the old 'persist()' function with this:
+  // (This saves inventory, sales, jobs to Firebase instead of LocalStorage)
+  
+  const firebaseRef = (type) => ref(db, type);
+
+  window.saveDataToFirebase = async () => {
+    try {
+      // Update Database with current state
+      await set(firebaseRef('inventory'), db.inventory);
+      await set(firebaseRef('sales'), db.sales);
+      await set(firebaseRef('jobs'), db.jobs);
+      await set(firebaseRef('expenses'), db.expenses);
+      await set(firebaseRef('proformas'), db.proformas);
+      await set(firebaseRef('customers'), db.customers);
+      await set(firebaseRef('users'), db.users);
+      // You can add more tables here...
+      console.log("Data saved to Firebase!");
+    } catch (error) {
+      console.error("Error saving:", error);
+    }
+  };
+
+  // 5. Replace the old 'loadData()' logic (inside boot()) with this:
+  
+  window.loadDataFromFirebase = async () => {
+    const snapshotInv = await get(ref(db, 'inventory'));
+    const snapshotSales = await get(ref(db, 'sales'));
+    const snapshotJobs = await get(ref(db, 'jobs'));
+    const snapshotExp = await get(ref(db, 'expenses'));
+    const snapshotPro = await get(ref(db, 'proformas'));
+    const snapshotCust = await get(ref(db, 'customers'));
+    const snapshotUsers = await get(ref(db, 'users'));
+
+    if (snapshotInv.exists()) db.inventory = Object.values(snapshotInv.val());
+    if (snapshotSales.exists()) db.sales = Object.values(snapshotSales.val());
+    if (snapshotJobs.exists()) db.jobs = Object.values(snapshotJobs.val());
+    if (snapshotExp.exists()) db.expenses = Object.values(snapshotExp.val());
+    if (snapshotPro.exists()) db.proformas = Object.values(snapshotPro.val());
+    if (snapshotCust.exists()) db.customers = Object.values(snapshotCust.val());
+    if (snapshotUsers.exists()) db.users = Object.values(snapshotUsers.val());
+
+    // Update the app UI now that data is loaded
+    updateApp();
+  };
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ... REMAINING CODE STARTS HERE ... */
+/* close mobile drawer / auto-collapse desktop sidebar on nav click */
+document.querySelectorAll('#mainTabs .nav-link').forEach(link=>{
+  link.addEventListener('click', ()=>{
+    if (window.innerWidth < 768){ toggleSidebar(true); }
+    else {
+      const sb = document.getElementById('sidebarNav');
+      if (!sb.classList.contains('collapsed')){
+        sb.classList.add('collapsed');
+        document.getElementById('sidebarToggleBtn').innerHTML = '&rsaquo;';
+        localStorage.setItem('mesi_sidebar_collapsed','1');
+      }
+    }
+  });
+});
+
+boot();
+</script>
+</body>
+</html>
